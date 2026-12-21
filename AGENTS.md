@@ -18,12 +18,18 @@ Not to be confused with `kerpet-web` (the Laravel app) or `kerpet-app-v2`.
 
 ## CSS, JS, Fonts and Images
 - No jQuery and no template plugins. CSS is one file, `public/assets/css/site.css` (Bootstrap 5 and the Evencare template purged with PurgeCSS to the rules the pages use), plus the inline `<style>` in `index.html`. Edit `site.css` directly; a Bootstrap or template class that was not in use may be missing.
-- JS lives in `public/assets/js/main.js` (loaded with `defer` from the `<head>`): mobile menu, sticky header, tabs, FAQ accordion, entrance animations, modals and the contact form. A one-line inline script in the `<head>` adds the `kerpet-js` class to `<html>`; CSS only hides animated (`.wow`) elements and closed FAQ answers when that class is present.
+- JS lives in `public/assets/js/main.js` (analytics apart, see below; loaded with `defer` from the `<head>`): mobile menu, sticky header, tabs, FAQ accordion, entrance animations, modals and the contact form. A one-line inline script in the `<head>` adds the `kerpet-js` class to `<html>`; CSS only hides animated (`.wow`) elements and closed FAQ answers when that class is present.
 - Entrance animations: add `wow` plus one of `fadeInUp`, `fadeInDown`, `fadeInLeft`, `zoomIn`, `fadeIn` (optional `data-wow-delay="0.2s"`). Never on content above the fold (it delays LCP).
 - Fonts are self-hosted: Poppins 300/400/500/600/700 (latin) and a Font Awesome 6.2.1 subset (solid, regular, brands) with only the icons in use. New icons: see `tools/README.md`.
 - The hero is a single `<img>` (`hero-480.webp`/`hero-910.webp` with `srcset`), preloaded in the `<head>`. Keep the preload and the `<img>` URLs identical, `?v=` included.
 - Images are WebP with `width`/`height` attributes in the real aspect ratio (prevents layout shift). Below-the-fold images use `loading="lazy"`; the hero does not.
 - Open Graph image: `assets/images/kerpet-og-image.jpg` (1200×630), absolute URL.
+
+## Analytics (GA4)
+- `public/assets/js/analytics.js` is loaded with `defer` before `</head>` on every page (home, privacidad, gracias, 404). Any new page must load it too.
+- **Not active yet:** `ID` is empty, so the script returns on its first line and loads nothing. To activate: set `ID` to the `G-XXXXXXXXXX` measurement ID and bump `analytics.js?v=` in every page. In the GA4 console: data retention at 14 months (the privacy notice says so) and mark `generate_lead` as a key event.
+- It only measures on `kerpet.com` (Netlify deploy previews and local tests do not send data) and downloads `gtag.js` on the first interaction or 5 s after `load`, so it does not compete with LCP. On `/gracias/` with a pending lead it loads right after `load`.
+- Events: `generate_lead` (`form_name`, on `/gracias/`, from the `kp_lead` marker), `whatsapp_click`, `phone_click`, `email_click` and `contact_form_click` (links to `#contact`), each with `link_text` only. Never send personal data (name, email, phone, message) in an event.
 
 ## Audience and Goals
 - Audiences: pet owners in Monterrey (free app) and pet businesses (paid plans).
