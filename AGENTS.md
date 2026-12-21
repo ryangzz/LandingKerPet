@@ -39,4 +39,5 @@ Not to be confused with `kerpet-web` (the Laravel app) or `kerpet-app-v2`.
 - Keep Spanish copy tone: warm, direct, benefit-driven.
 - Do not change phone number, email, prices or CTA links unless requested.
 - Do not publish figures, claims or promises the owner has not confirmed (counters, "#1", "24 horas", "garantizado").
+- The privacy notice (`/privacidad/`) names every service that receives visitor data: Web3Forms (form) and Google Analytics 4 (`_ga` cookie, 14 months). Adding a provider (chat, pixel, CRM) or a form field means updating sections 1, 4 and 9 of the notice, its "Última actualización" date and its `lastmod` in `sitemap.xml`. The footer links to `/privacidad/`; there is no privacy modal.
 - Preserve section IDs and nav anchors (`#home`, `#about`, `#features`, `#services`, `#pricing`, `#faq`, `#contact`).
