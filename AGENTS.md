@@ -6,7 +6,7 @@ Not to be confused with `kerpet-web` (the Laravel app) or `kerpet-app-v2`.
 
 ## Published Site and Deploy
 - Netlify publishes **only `public/`** (`netlify.toml`, no build step). Anything outside `public/` (this file, `contexto.md`, `SEO-INstrucciones.md`, the `index*.html` backups) is private. Never put internal docs inside `public/`.
-- Pages: `public/index.html` (home), `public/privacidad/index.html` (privacy notice) and `public/404.html` (`noindex`). `/privacy.html` redirects (301) to `/privacidad/`.
+- Pages: `public/index.html` (home), `public/privacidad/index.html` (privacy notice), `public/gracias/index.html` (thank-you page after the contact form, `noindex`, not in the sitemap) and `public/404.html` (`noindex`). `/privacy.html` redirects (301) to `/privacidad/`.
 - No SPA fallback: unknown URLs return a real 404 with `public/404.html`.
 - Canonical domain is `https://kerpet.com` (no `www`, set in Netlify). Every absolute URL uses it: canonical, `og:url`, `og:image`, JSON-LD, `sitemap.xml`, `robots.txt`.
 - Asset URLs are root-absolute (`/assets/...`), so they work from any page depth, including the 404.
@@ -33,7 +33,7 @@ Not to be confused with `kerpet-web` (the Laravel app) or `kerpet-app-v2`.
 - WhatsApp: `https://wa.me/528123686540` (international format). Phone: `tel:+528123686540`, shown as 812 368 6540.
 - Email: contacto@kerpet.com. Privacy: privacidad@kerpet.com.
 - Social: facebook.com/kerpetOficial, instagram.com/kerpet_oficial, tiktok.com/@kerpetoficial.
-- Contact form: Web3Forms (`access_key` in `public/index.html`).
+- Contact form: Web3Forms (`access_key` in `public/index.html`), sent with `fetch` from `main.js`. The hidden `subject` is the email subject; the visible field is `asunto` (never name a visible field `subject`). Empty optional fields are not sent. On success it sets `sessionStorage.kp_lead` and redirects to `/gracias/` (`data-thanks`), where `generate_lead` is measured. Web3Forms rejects automated browsers: test with a mocked response, and send real test messages only from a normal browser window.
 
 ## Editing Guardrails
 - Keep Spanish copy tone: warm, direct, benefit-driven.

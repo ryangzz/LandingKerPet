@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¡Gracias por escribirnos! | Kerpet</title>
+  <meta name="description" content="Recibimos tu mensaje. El equipo de Kerpet te responderá lo antes posible.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#556db4">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <style>
+    :root { --brand:#556db4; --brand-2:#62cbe1; --text:#1a1a2e; --muted:#4a4a5a; --line:#e8e8f0; --bg:#f8f9fa; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; display:flex; flex-direction:column; font-family:system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color:var(--text); line-height:1.6;
+      background:radial-gradient(circle at 10% 10%, rgba(85,109,180,.08), transparent 40%), radial-gradient(circle at 90% 90%, rgba(98,203,225,.1), transparent 35%), var(--bg); }
+    header { padding:16px; border-bottom:1px solid var(--line); background:#fff; }
+    header .inner, main, footer .inner { width:100%; max-width:760px; margin:0 auto; }
+    header img { display:block; height:44px; width:auto; }
+    main { flex:1; padding:48px 16px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:36px clamp(20px, 5vw, 48px); box-shadow:0 8px 30px rgba(0,0,0,.08); }
+    .code { margin:0; font-weight:800; color:var(--brand); letter-spacing:.08em; }
+    h1 { margin:6px 0 12px; font-size:clamp(1.6rem, 4vw, 2.2rem); line-height:1.2; }
+    p { color:var(--muted); }
+    a { color:var(--brand); }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
+    .btn { display:inline-block; padding:12px 22px; border-radius:999px; font-weight:700; text-decoration:none; }
+    .btn-main { color:#fff; background:linear-gradient(135deg, var(--brand), var(--brand-2)); }
+    .btn-alt { border:2px solid var(--brand); }
+    footer { padding:20px 16px; font-size:.9rem; color:var(--muted); border-top:1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <a href="/" aria-label="Kerpet - Inicio"><img src="/assets/images/logo_kerpetLineal.webp?v=20261220" alt="Kerpet" width="300" height="94"></a>
+    </div>
+  </header>
+  <main>
+    <div class="card">
+      <p class="code">MENSAJE ENVIADO</p>
+      <h1>¡Gracias por escribirnos!</h1>
+      <p>Recibimos tu mensaje y te responderemos lo antes posible al correo o teléfono que nos dejaste. Si es urgente, escríbenos por WhatsApp.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="/">Volver al inicio</a>
+        <a class="btn btn-alt" href="https://wa.me/528123686540?text=Hola,%20me%20interesa%20saber%20m%C3%A1s%20sobre%20Kerpet" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="inner">&copy; Kerpet · <a href="mailto:contacto@kerpet.com">contacto@kerpet.com</a></div>
+  </footer>
+</body>
+</html>
