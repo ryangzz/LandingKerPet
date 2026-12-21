@@ -1,591 +1,182 @@
-(function ($) {
+/*
+ * Kerpet: comportamiento del sitio, sin jQuery.
+ * Antes: jQuery, 12 plugins de la plantilla, su main.js y modals.js (unos 700 KB).
+ * Se carga con defer desde el <head>. El <head> pone la clase kerpet-js en <html>
+ * para que las animaciones de entrada solo oculten elementos cuando hay JS.
+ */
+(function () {
   'use strict';
 
-  /*
-  |--------------------------------------------------------------------------
-  | Template Name: Evencare
-  | Author: Laralink
-  | Version: 1.0.0
-  |--------------------------------------------------------------------------
-  |--------------------------------------------------------------------------
-  | TABLE OF CONTENTS:
-  |--------------------------------------------------------------------------
-  |
-  | 1. Preloader
-  | 2. Mobile Menu
-  | 3. Sticky Header
-  | 4. Dynamic Background
-  | 5. Slick Slider
-  | 6. Modal Video
-  | 7. Isotop Initialize
-  | 8. Time and Date
-  | 9. Dynamic contact form
-  | 10. Counter Animation
-  | 11. Accordian
-  | 12. Tabs
-  | 13. Light Gallery
-  | 14. Before After Slider
-  | 15. Progress Bar
-  | 16. Review
-  | 17. Social btn active
-  | 18. Ripple
-  */
-
-  /*--------------------------------------------------------------
-    Scripts initialization
-  --------------------------------------------------------------*/
-  $.exists = function (selector) {
-    return $(selector).length > 0;
-  };
-
-  $(window).on('load', function () {
-    preloader();
-    isotopInit();
-  });
-
-  $(function () {
-    mainNav();
-    stickyHeader();
-    dynamicBackground();
-    counterInit();
-    slickInit();
-    modalVideo();
-    isotopInit();
-    accordian();
-    tabs();
-    lightGallery();
-    beforeAfterSlider();
-    progressBar();
-    timeAndDatePicker();
-    review();
-    rippleInit();
-    socialBtnInit();
-    if ($.exists('.player')) {
-      $('.player').YTPlayer();
-    }
-    if ($.exists('.wow')) {
-      new WOW().init();
-    }
-    if ($.exists('.cs_select_1')) {
-      $('.cs_select_1').select2({
-        minimumResultsForSearch: -1,
-        placeholder: function () {
-          $(this).data('placeholder');
-        },
-      });
-    }
-  });
-
-  /*--------------------------------------------------------------
-    1. Preloader
-  --------------------------------------------------------------*/
-  function preloader() {
-    $('.cs_preloader').fadeOut();
-    $('cs_preloader_in').delay(250).fadeOut('slow');
-  }
-
-  /*--------------------------------------------------------------
-    2. Mobile Menu
-  --------------------------------------------------------------*/
-  function mainNav() {
-    $('.cs_nav').append('<span class="cs_menu_toggle"><span></span></span>');
-    $('.menu_item_has_children').append(
-      '<span class="cs_menu_dropdown_toggle"><span></span></span>',
-    );
-    $('.cs_menu_toggle').on('click', function () {
-      $(this)
-        .toggleClass('cs_toggle_active')
-        .siblings('.cs_nav_list')
-        .slideToggle();
+  /* ===== Menú móvil ===== */
+  var menuToggle = document.querySelector('.cs_menu_toggle');
+  var navList = document.getElementById('kerpet-nav-list');
+  if (menuToggle && navList) {
+    var setMenu = function (open) {
+      navList.classList.toggle('kerpet-nav-open', open);
+      menuToggle.classList.toggle('cs_toggle_active', open);
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    };
+    menuToggle.addEventListener('click', function () {
+      setMenu(!navList.classList.contains('kerpet-nav-open'));
     });
-    $('.cs_menu_toggle')
-      .parents('body')
-      .find('.cs_side_header')
-      .addClass('cs_has_main_nav');
-    $('.cs_menu_toggle')
-      .parents('body')
-      .find('.cs_toolbox')
-      .addClass('cs_has_main_nav');
-    $('.cs_menu_dropdown_toggle').on('click', function () {
-      $(this).toggleClass('active').siblings('ul').slideToggle();
-      $(this).parent().toggleClass('active');
+    // Al elegir una sección, se cierra el menú
+    navList.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setMenu(false);
     });
   }
 
-  /*--------------------------------------------------------------
-    3. Sticky Header
-  --------------------------------------------------------------*/
-  function stickyHeader() {
-    var $window = $(window);
-    var lastScrollTop = 0;
-    var $header = $('.cs_sticky_header');
-    var headerHeight = $header.outerHeight() + 30;
-
-    $window.scroll(function () {
-      var windowTop = $window.scrollTop();
-      if (windowTop >= headerHeight) {
-        $header.addClass('cs_gescout_sticky');
-      } else {
-        $header.removeClass('cs_gescout_sticky');
-        $header.removeClass('cs_gescout_show');
-      }
-
-      if ($header.hasClass('cs_gescout_sticky')) {
-        if (windowTop < lastScrollTop) {
-          $header.addClass('cs_gescout_show');
-        } else {
-          $header.removeClass('cs_gescout_show');
-        }
-      }
-      lastScrollTop = windowTop;
-    });
+  /* ===== Header fijo: se esconde al bajar y aparece al subir =====
+     Un solo listener de scroll, agrupado por frame. Solo lee scrollY. */
+  var header = document.querySelector('.cs_sticky_header');
+  if (header) {
+    var headerLimit = header.offsetHeight + 30;
+    var lastY = window.scrollY;
+    var scrollQueued = false;
+    var onScrollFrame = function () {
+      scrollQueued = false;
+      var y = window.scrollY;
+      var sticky = y >= headerLimit;
+      header.classList.toggle('cs_gescout_sticky', sticky);
+      header.classList.toggle('cs_gescout_show', sticky && y < lastY);
+      lastY = y;
+    };
+    window.addEventListener('scroll', function () {
+      if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScrollFrame); }
+    }, { passive: true });
   }
 
-  /*--------------------------------------------------------------
-    4. Dynamic Background
-  --------------------------------------------------------------*/
-  function dynamicBackground() {
-    $('[data-src]').each(function () {
-      var src = $(this).attr('data-src');
-      $(this).css({
-        'background-image': 'url(' + src + ')',
-      });
-    });
-  }
-
-  /*--------------------------------------------------------------
-    5. Slick Slider
-  --------------------------------------------------------------*/
-  function slickInit() {
-    if ($.exists('.cs_slider')) {
-      $('.cs_slider').each(function () {
-        // Slick Variable
-        var $ts = $(this).find('.cs_slider_container');
-        var $slickActive = $(this).find('.cs_slider_wrapper');
-
-        // Auto Play
-        var autoPlayVar = parseInt($ts.attr('data-autoplay'), 10);
-        // Auto Play Time Out
-        var autoplaySpdVar = 3000;
-        if (autoPlayVar > 1) {
-          autoplaySpdVar = autoPlayVar;
-          autoPlayVar = 1;
-        }
-        // Slide Change Speed
-        var speedVar = parseInt($ts.attr('data-speed'), 10);
-        // Slider Loop
-        var loopVar = Boolean(parseInt($ts.attr('data-loop'), 10));
-        // Slider Center
-        var centerVar = Boolean(parseInt($ts.attr('data-center'), 10));
-        // Variable Width
-        var variableWidthVar = Boolean(
-          parseInt($ts.attr('data-variable-width'), 10),
-        );
-        // Pagination
-        var paginaiton = $(this)
-          .find('.cs_pagination')
-          .hasClass('cs_pagination');
-        // Slide Per View
-        var slidesPerView = $ts.attr('data-slides-per-view');
-        if (slidesPerView == 1) {
-          slidesPerView = 1;
-        }
-        if (slidesPerView == 'responsive') {
-          var slidesPerView = parseInt($ts.attr('data-add-slides'), 10);
-          var lgPoint = parseInt($ts.attr('data-lg-slides'), 10);
-          var mdPoint = parseInt($ts.attr('data-md-slides'), 10);
-          var smPoint = parseInt($ts.attr('data-sm-slides'), 10);
-          var xsPoing = parseInt($ts.attr('data-xs-slides'), 10);
-        }
-        // Fade Slider
-        var fadeVar = parseInt($($ts).attr('data-fade-slide'));
-        fadeVar === 1 ? (fadeVar = true) : (fadeVar = false);
-
-        // Slick Active Code
-        $slickActive.slick({
-          autoplay: autoPlayVar,
-          dots: paginaiton,
-          centerPadding: '28%',
-          speed: speedVar,
-          infinite: loopVar,
-          autoplaySpeed: autoplaySpdVar,
-          centerMode: centerVar,
-          fade: fadeVar,
-          prevArrow: $(this).find('.cs_left_arrow'),
-          nextArrow: $(this).find('.cs_right_arrow'),
-          appendDots: $(this).find('.cs_pagination'),
-          slidesToShow: slidesPerView,
-          variableWidth: variableWidthVar,
-          swipeToSlide: true,
-          responsive: [
-            {
-              breakpoint: 1600,
-              settings: {
-                slidesToShow: lgPoint,
-              },
-            },
-            {
-              breakpoint: 1200,
-              settings: {
-                slidesToShow: mdPoint,
-              },
-            },
-            {
-              breakpoint: 992,
-              settings: {
-                slidesToShow: smPoint,
-              },
-            },
-            {
-              breakpoint: 768,
-              settings: {
-                slidesToShow: xsPoing,
-              },
-            },
-          ],
-        });
-      });
-    }
-  }
-
-  /*--------------------------------------------------------------
-    6. Modal Video
-  --------------------------------------------------------------*/
-  function modalVideo() {
-    if ($.exists('.cs_video_open')) {
-      $('body').append(`
-        <div class="cs_video_popup">
-          <div class="cs_video_popup-overlay"></div>
-          <div class="cs_video_popup-content">
-            <div class="cs_video_popup-layer"></div>
-            <div class="cs_video_popup-container">
-              <div class="cs_video_popup-align">
-                <div class="embed-responsive embed-responsive-16by9">
-                  <iframe class="embed-responsive-item" src="about:blank"></iframe>
-                </div>
-              </div>
-              <div class="cs_video_popup-close"></div>
-            </div>
-          </div>
-        </div>
-      `);
-      $(document).on('click', '.cs_video_open', function (e) {
+  /* ===== Tabs de establecimientos ===== */
+  document.querySelectorAll('.cs_tabs').forEach(function (tabs) {
+    var links = tabs.querySelectorAll('.cs_tab_links a');
+    links.forEach(function (link) {
+      link.addEventListener('click', function (e) {
         e.preventDefault();
-        var video = $(this).attr('href');
-
-        $('.cs_video_popup-container iframe').attr('src', `${video}`);
-
-        $('.cs_video_popup').addClass('active');
-      });
-      $('.cs_video_popup-close, .cs_video_popup-layer').on(
-        'click',
-        function (e) {
-          $('.cs_video_popup').removeClass('active');
-          $('html').removeClass('overflow-hidden');
-          $('.cs_video_popup-container iframe').attr('src', 'about:blank');
-          e.preventDefault();
-        },
-      );
-    }
-  }
-
-  /*--------------------------------------------------------------
-    7. Isotop Initialize
-  --------------------------------------------------------------*/
-  function isotopInit() {
-    if ($.exists('.cs_isotop')) {
-      $('.cs_isotop').isotope({
-        itemSelector: '.cs_isotop_item',
-        transitionDuration: '0.60s',
-        percentPosition: true,
-        masonry: {
-          columnWidth: '.cs_grid_sizer',
-        },
-      });
-      /* Active Class of Portfolio*/
-      $('.cs_isotop_filter ul li').on('click', function (event) {
-        $(this).siblings('.active').removeClass('active');
-        $(this).addClass('active');
-        event.preventDefault();
-      });
-      /*=== Portfolio filtering ===*/
-      $('.cs_isotop_filter ul').on('click', 'a', function () {
-        var filterElement = $(this).attr('data-filter');
-        $('.cs_isotop').isotope({
-          filter: filterElement,
+        var target = tabs.querySelector(link.getAttribute('href'));
+        if (!target) return;
+        tabs.querySelectorAll('.cs_tab').forEach(function (panel) {
+          panel.classList.toggle('active', panel === target);
+        });
+        links.forEach(function (other) {
+          var li = other.closest('li');
+          var on = other === link;
+          li.classList.toggle('active', on);
+          li.setAttribute('aria-selected', on ? 'true' : 'false');
         });
       });
-    }
-  }
-  /*--------------------------------------------------------------
-    8. Time and Date 
-  --------------------------------------------------------------*/
-  function timeAndDatePicker() {
-    $('.cs_time').timepicker({
-      minTime: '9:00am',
-      maxTime: '11:00pm',
     });
-    $('.cs_date').datepicker({});
-  }
-  /*--------------------------------------------------------------
-    9. Dynamic contact form (Web3Forms)
-  --------------------------------------------------------------*/
-  if ($.exists('#cs_form')) {
-    const form = document.getElementById('cs_form');
-    const result = document.getElementById('cs_result');
+  });
 
+  /* ===== Acordeón del FAQ: una pregunta abierta a la vez =====
+     Cada pregunta es un <button> dentro del <h3>; el clic en todo el <h3> también abre. */
+  document.querySelectorAll('.cs_accordian_wrap').forEach(function (wrap) {
+    var items = wrap.querySelectorAll('.cs_accordian');
+    var open = function (item) {
+      items.forEach(function (other) {
+        var on = other === item;
+        other.classList.toggle('active', on);
+        var btn = other.querySelector('.kerpet-accordion-btn');
+        if (btn) btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+    };
+    items.forEach(function (item) {
+      var head = item.querySelector('.cs_accordian_head');
+      if (head) head.addEventListener('click', function () { open(item); });
+    });
+  });
+
+  /* ===== Animaciones de entrada (antes WOW.js) ===== */
+  var revealEls = document.querySelectorAll('.wow');
+  var reveal = function (el) {
+    if (el.dataset.wowDelay) el.style.animationDelay = el.dataset.wowDelay;
+    el.classList.add('kerpet-visible');
+  };
+  if ('IntersectionObserver' in window) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        reveal(entry.target);
+        revealObserver.unobserve(entry.target);
+      });
+    });
+    revealEls.forEach(function (el) { revealObserver.observe(el); });
+  } else {
+    revealEls.forEach(reveal);
+  }
+
+  /* ===== Modales (términos y privacidad) ===== */
+  var openModal = function (type) {
+    var modal = document.getElementById('modal-' + type);
+    if (!modal) return;
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  };
+  var closeModals = function () {
+    document.querySelectorAll('.kerpet-modal-overlay.active').forEach(function (modal) {
+      modal.classList.remove('active');
+    });
+    document.body.style.overflow = '';
+  };
+  document.querySelectorAll('[data-modal]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      openModal(el.getAttribute('data-modal'));
+    });
+  });
+  document.querySelectorAll('[data-modal-close]').forEach(function (btn) {
+    btn.addEventListener('click', closeModals);
+  });
+  document.querySelectorAll('.kerpet-modal-overlay').forEach(function (overlay) {
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) closeModals();
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeModals();
+  });
+
+  /* ===== Formulario de contacto (Web3Forms) ===== */
+  var form = document.getElementById('cs_form');
+  var result = document.getElementById('cs_result');
+  if (form && result) {
+    // El texto se inserta como texto (no HTML): puede venir de la respuesta de Web3Forms.
+    var showResult = function (bg, color, icon, text) {
+      var i = document.createElement('i');
+      i.className = 'fa-solid ' + icon;
+      i.style.marginRight = '8px';
+      result.replaceChildren(i, ' ' + text);
+      result.style.display = 'block';
+      result.style.background = bg;
+      result.style.color = color;
+    };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      const formData = new FormData(form);
-      var object = {};
-      formData.forEach((value, key) => {
-        object[key] = value;
-      });
-      var json = JSON.stringify(object);
+      var data = {};
+      new FormData(form).forEach(function (value, key) { data[key] = value; });
 
-      // Mostrar estado de envío
-      result.style.display = 'block';
-      result.style.background = '#eef1f8';
-      result.style.color = '#556db4';
-      result.innerHTML = '<i class="fa-solid fa-spinner fa-spin" style="margin-right:8px;"></i> Enviando mensaje...';
+      showResult('#eef1f8', '#556db4', 'fa-spinner fa-spin', 'Enviando mensaje...');
 
       fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: json,
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data)
       })
-        .then(async response => {
-          let data = await response.json();
-          if (response.status === 200) {
-            result.style.background = '#d4edda';
-            result.style.color = '#155724';
-            result.innerHTML = '<i class="fa-solid fa-circle-check" style="margin-right:8px;"></i> ¡Mensaje enviado con éxito! Te contactaremos pronto.';
-            form.reset();
-          } else {
-            result.style.background = '#f8d7da';
-            result.style.color = '#721c24';
-            result.innerHTML = '<i class="fa-solid fa-circle-xmark" style="margin-right:8px;"></i> ' + (data.message || 'Error al enviar el mensaje. Intenta de nuevo.');
-          }
+        .then(function (response) {
+          return response.json().catch(function () { return {}; }).then(function (json) {
+            if (response.status === 200) {
+              showResult('#d4edda', '#155724', 'fa-circle-check', '¡Mensaje enviado con éxito! Te contactaremos pronto.');
+              form.reset();
+            } else {
+              showResult('#f8d7da', '#721c24', 'fa-circle-xmark', json.message || 'Error al enviar el mensaje. Intenta de nuevo.');
+            }
+          });
         })
-        .catch(error => {
-          console.log(error);
-          result.style.background = '#f8d7da';
-          result.style.color = '#721c24';
-          result.innerHTML = '<i class="fa-solid fa-circle-xmark" style="margin-right:8px;"></i> Error de conexión. Verifica tu internet e intenta de nuevo.';
+        .catch(function () {
+          showResult('#f8d7da', '#721c24', 'fa-circle-xmark', 'Error de conexión. Verifica tu internet e intenta de nuevo.');
         })
         .then(function () {
-          setTimeout(() => {
-            result.style.display = 'none';
-          }, 6000);
+          setTimeout(function () { result.style.display = 'none'; }, 6000);
         });
     });
   }
-
-  /*--------------------------------------------------------------
-    10. Counter Animation
-  --------------------------------------------------------------*/
-  function counterInit() {
-    if ($.exists('.odometer')) {
-      $(window).on('scroll', function () {
-        function winScrollPosition() {
-          var scrollPos = $(window).scrollTop(),
-            winHeight = $(window).height();
-          var scrollPosition = Math.round(scrollPos + winHeight / 1.2);
-          return scrollPosition;
-        }
-
-        $('.odometer').each(function () {
-          var elemOffset = $(this).offset().top;
-          if (elemOffset < winScrollPosition()) {
-            $(this).html($(this).data('count-to'));
-          }
-        });
-      });
-    }
-  }
-
-  /*--------------------------------------------------------------
-    11. Accordian
-  --------------------------------------------------------------*/
-  function accordian() {
-    $('.cs_accordian').children('.cs_accordian_body').hide();
-    $('.cs_accordian.active').children('.cs_accordian_body').show();
-    $('.cs_accordian_head').on('click', function () {
-      $(this)
-        .parent('.cs_accordian')
-        .siblings()
-        .children('.cs_accordian_body')
-        .slideUp(250);
-      $(this).siblings().slideDown(250);
-      $(this)
-        .parent()
-        .parent()
-        .siblings()
-        .find('.cs_accordian_body')
-        .slideUp(250);
-      /* Accordian Active Class */
-      $(this).parents('.cs_accordian').addClass('active');
-      $(this).parent('.cs_accordian').siblings().removeClass('active');
-    });
-  }
-
-  /*--------------------------------------------------------------
-    12. Tabs
-  --------------------------------------------------------------*/
-  function tabs() {
-    $('.cs_tabs .cs_tab_links a').on('click', function (e) {
-      var currentAttrValue = $(this).attr('href');
-      $('.cs_tabs ' + currentAttrValue)
-        .fadeIn(400)
-        .siblings()
-        .hide();
-      $(this).parents('li').addClass('active').siblings().removeClass('active');
-      e.preventDefault();
-    });
-  }
-  /*--------------------------------------------------------------
-    13. Light Gallery
-  --------------------------------------------------------------*/
-  function lightGallery() {
-    $('.cs_gallery_list').each(function () {
-      $(this).lightGallery({
-        selector: '.cs_gallery_item',
-        subHtmlSelectorRelative: false,
-        thumbnail: false,
-        mousewheel: true,
-      });
-    });
-  }
-
-  /*--------------------------------------------------------------
-   14. Before After Slider
- --------------------------------------------------------------*/
-  function beforeAfterSlider() {
-    if ($.exists('.cs_before_after')) {
-      var supportsTouch =
-        'ontouchstart' in window || navigator.msMaxTouchPoints;
-      $('.cs_before_after').each(function () {
-        var $container = $(this),
-          $before = $container.find('.cs_before'),
-          $after = $container.find('.cs_after'),
-          $handle = $container.find('.cs_handle_before_after');
-
-        var maxX = $container.outerWidth(),
-          offsetX = $container.offset().left,
-          startX = 0;
-
-        var touchstart, touchmove, touchend;
-        var mousemove = function (e) {
-          e.preventDefault();
-          var curX = e.clientX - offsetX,
-            diff = startX - curX,
-            curPos = (curX / maxX) * 100;
-          if (curPos > 100) {
-            curPos = 100;
-          }
-          if (curPos < 0) {
-            curPos = 0;
-          }
-          $before.css({ right: 100 - curPos + '%' });
-          $handle.css({ left: curPos + '%' });
-        };
-        var mouseup = function (e) {
-          e.preventDefault();
-          if (supportsTouch) {
-            $(document).off('touchmove', touchmove);
-            $(document).off('touchend', touchend);
-          } else {
-            $(document).off('mousemove', mousemove);
-            $(document).off('mouseup', mouseup);
-          }
-        };
-        var mousedown = function (e) {
-          e.preventDefault();
-          startX = e.clientX - offsetX;
-          if (supportsTouch) {
-            $(document).on('touchmove', touchmove);
-            $(document).on('touchend', touchend);
-          } else {
-            $(document).on('mousemove', mousemove);
-            $(document).on('mouseup', mouseup);
-          }
-        };
-
-        touchstart = function (e) {
-          console.log(e);
-          mousedown({
-            preventDefault: e.preventDefault,
-            clientX: e.originalEvent.changedTouches[0].pageX,
-          });
-        };
-        touchmove = function (e) {
-          mousemove({
-            preventDefault: e.preventDefault,
-            clientX: e.originalEvent.changedTouches[0].pageX,
-          });
-        };
-        touchend = function (e) {
-          mouseup({
-            preventDefault: e.preventDefault,
-            clientX: e.originalEvent.changedTouches[0].pageX,
-          });
-        };
-        if (supportsTouch) {
-          $handle.on('touchstart', touchstart);
-        } else {
-          $handle.on('mousedown', mousedown);
-        }
-      });
-    }
-  }
-
-  /*--------------------------------------------------------------
-    15. Progress Bar
-  --------------------------------------------------------------*/
-  function progressBar() {
-    $('.cs_progress').each(function () {
-      let progress = $(this).data('progress');
-      if (progress > 100) {
-        progress = 100;
-      }
-      $(this).find('.cs_progress_percentage').css('width', `${progress}%`);
-    });
-  }
-
-  /*--------------------------------------------------------------
-    16. Review
-  --------------------------------------------------------------*/
-  function review() {
-    $('.cs_rating').each(function () {
-      var review = $(this).data('rating');
-      var reviewVal = review * 20 + '%';
-      $(this).find('.cs_rating_percentage').css('width', reviewVal);
-    });
-  }
-  /*--------------------------------------------------------------
-    17. Social btn active
-  --------------------------------------------------------------*/
-  function socialBtnInit() {
-    $('.share_btn').on('click', function () {
-      $(this).siblings().toggleClass('active');
-    });
-  }
-
-  /*--------------------------------------------------------------
-    18. Ripple
-  --------------------------------------------------------------*/
-  function rippleInit() {
-    if ($.exists('.cs_ripple_version')) {
-      $('.cs_ripple_version').each(function () {
-        $('.cs_ripple_version').ripples({
-          resolution: 512,
-          dropRadius: 20,
-          perturbance: 0.04,
-        });
-      });
-    }
-  }
-})(jQuery); // End of use strict
+})();

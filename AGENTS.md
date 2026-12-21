@@ -10,9 +10,18 @@ Not to be confused with `kerpet-web` (the Laravel app) or `kerpet-app-v2`.
 - No SPA fallback: unknown URLs return a real 404 with `public/404.html`.
 - Canonical domain is `https://kerpet.com` (no `www`, set in Netlify). Every absolute URL uses it: canonical, `og:url`, `og:image`, JSON-LD, `sitemap.xml`, `robots.txt`.
 - Asset URLs are root-absolute (`/assets/...`), so they work from any page depth, including the 404.
-- Assets under `/assets/css/`, `/assets/js/`, `/assets/images/` and `/assets/fonts/` are cached for one year (`immutable`). Every reference carries `?v=AAAAMMDD`. When a file changes, bump its `?v=` in **every** page that uses it, or returning visitors keep the old copy for a year.
+- Assets under `/assets/css/`, `/assets/js/`, `/assets/images/` and `/assets/fonts/` are cached for one year (`immutable`). Every reference carries `?v=AAAAMMDD`. When a file changes, bump its `?v=` in **every** page that uses it, or returning visitors keep the old copy for a year. If the same file changes twice on the same day (or in two PRs that may deploy separately), add a suffix: `?v=AAAAMMDD-2`.
 - Security headers and the CSP live in `netlify.toml`. Adding an external script, font or endpoint means adding its domain to the CSP. The CSP already allows Web3Forms (contact form) and GA4.
 - `sitemap.xml` lists only real, indexable URLs (no anchors, no `noindex` pages) with a real `lastmod`.
+
+## CSS, JS, Fonts and Images
+- No jQuery and no template plugins. CSS is one file, `public/assets/css/site.css` (Bootstrap 5 and the Evencare template purged with PurgeCSS to the rules the pages use), plus the inline `<style>` in `index.html`. Edit `site.css` directly; a Bootstrap or template class that was not in use may be missing.
+- JS lives in `public/assets/js/main.js` (loaded with `defer` from the `<head>`): mobile menu, sticky header, tabs, FAQ accordion, entrance animations, modals and the contact form. A one-line inline script in the `<head>` adds the `kerpet-js` class to `<html>`; CSS only hides animated (`.wow`) elements and closed FAQ answers when that class is present.
+- Entrance animations: add `wow` plus one of `fadeInUp`, `fadeInDown`, `fadeInLeft`, `zoomIn`, `fadeIn` (optional `data-wow-delay="0.2s"`). Never on content above the fold (it delays LCP).
+- Fonts are self-hosted: Poppins 300/400/500/600/700 (latin) and a Font Awesome 6.2.1 subset (solid, regular, brands) with only the icons in use. New icons: see `tools/README.md`.
+- The hero is a single `<img>` (`hero-480.webp`/`hero-910.webp` with `srcset`), preloaded in the `<head>`. Keep the preload and the `<img>` URLs identical, `?v=` included.
+- Images are WebP with `width`/`height` attributes in the real aspect ratio (prevents layout shift). Below-the-fold images use `loading="lazy"`; the hero does not.
+- Open Graph image: `assets/images/kerpet-og-image.jpg` (1200×630), absolute URL.
 
 ## Audience and Goals
 - Audiences: pet owners in Monterrey (free app) and pet businesses (paid plans).

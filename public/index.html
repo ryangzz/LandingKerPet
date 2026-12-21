@@ -66,9 +66,9 @@
     <meta property="og:title" content="Kerpet | Servicios Veterinarios en Línea en Monterrey" />
     <meta property="og:description" content="Kerpet conecta a dueños de mascotas con veterinarias de confianza. Agenda citas, encuentra especialistas y cuida a tu mascota desde un solo lugar." />
     <meta property="og:url" content="https://kerpet.com/" />
-    <meta property="og:image" content="https://kerpet.com/assets/images/kerpet-og-image.png" />
-    <meta property="og:image:secure_url" content="https://kerpet.com/assets/images/kerpet-og-image.png" />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image" content="https://kerpet.com/assets/images/kerpet-og-image.jpg" />
+    <meta property="og:image:secure_url" content="https://kerpet.com/assets/images/kerpet-og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:alt" content="Kerpet - Plataforma digital de conexión entre usuarios y veterinarias" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -79,7 +79,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Kerpet | Servicios Veterinarios en Línea en Monterrey" />
     <meta name="twitter:description" content="Kerpet conecta a dueños de mascotas con veterinarias de confianza. Agenda citas, encuentra especialistas y cuida a tu mascota." />
-    <meta name="twitter:image" content="https://kerpet.com/assets/images/kerpet-og-image.png" />
+    <meta name="twitter:image" content="https://kerpet.com/assets/images/kerpet-og-image.jpg" />
     <meta name="twitter:image:alt" content="Kerpet - Plataforma digital de conexión entre usuarios y veterinarias" />
     <meta name="twitter:site" content="@kerpetapp" />
     <meta name="twitter:creator" content="@kerpetapp" />
@@ -92,36 +92,17 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/icons/favicon-192x192.png?v=20261220" />
     <link rel="icon" type="image/png" sizes="512x512" href="/assets/images/icons/favicon-512x512.png?v=20261220" />
 
-    <!-- Preconnect to Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Fuentes alojadas en el sitio (las que se ven arriba del pliegue) -->
+    <link rel="preload" href="/assets/fonts/poppins-400.woff2?v=20261220" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/poppins-600.woff2?v=20261220" as="font" type="font/woff2" crossorigin>
 
-    <!-- Preload LCP hero image -->
-    <link rel="preload" as="image" type="image/webp" href="/assets/images/gallery_8.webp?v=20261220" fetchpriority="high" />
+    <!-- Imagen del hero (LCP) -->
+    <link rel="preload" as="image" href="/assets/images/hero-910.webp?v=20261220" imagesrcset="/assets/images/hero-480.webp?v=20261220 480w, /assets/images/hero-910.webp?v=20261220 910w" imagesizes="100vw" fetchpriority="high">
 
-    <!-- Critical CSS (render-blocking - keep minimal) -->
-    <link rel="stylesheet" href="/assets/css/bootstrap.min.css?v=20261220">
-    <link rel="stylesheet" href="/assets/css/fontawesome.min.css?v=20261220">
-    <link rel="stylesheet" href="/assets/css/slick.min.css?v=20261220">
-    <link rel="stylesheet" href="/assets/css/odometer.css?v=20261220">
-    <link rel="stylesheet" href="/assets/css/style.css?v=20261220">
-
-    <!-- Non-critical CSS (deferred) -->
-    <link rel="stylesheet" href="/assets/css/animate.css?v=20261220" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="/assets/css/animated-text.css?v=20261220" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="/assets/css/light_gallery.min.css?v=20261220" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="/assets/css/timepicker.min.css?v=20261220" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="/assets/css/jquery-ui.min.css?v=20261220" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="/assets/css/select2.min.css?v=20261220" media="print" onload="this.media='all'">
-    <!-- Fallback for no-JS -->
-    <noscript>
-      <link rel="stylesheet" href="/assets/css/animate.css?v=20261220">
-      <link rel="stylesheet" href="/assets/css/animated-text.css?v=20261220">
-      <link rel="stylesheet" href="/assets/css/light_gallery.min.css?v=20261220">
-      <link rel="stylesheet" href="/assets/css/timepicker.min.css?v=20261220">
-      <link rel="stylesheet" href="/assets/css/jquery-ui.min.css?v=20261220">
-      <link rel="stylesheet" href="/assets/css/select2.min.css?v=20261220">
-    </noscript>
+    <!-- Una sola hoja: Bootstrap y la plantilla depurados a lo que usa el sitio, más Font Awesome (subconjunto) -->
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261220">
+    <script>document.documentElement.classList.add('kerpet-js')</script>
+    <script src="/assets/js/main.js?v=20261220-2" defer></script>
 
     <!-- Estilos modernos adicionales -->
     <style>
@@ -152,23 +133,8 @@
       .cs_hero_top.cs_bg_filled.cs_primary_bg::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(26,26,46,0.82) 0%, rgba(22,33,62,0.78) 50%, rgba(15,52,96,0.75) 100%); z-index: 1; }
       .cs_hero_top .container { position: relative; z-index: 2; }
 
-      /* Hero slideshow */
-      .kerpet-hero-slideshow { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
-      .kerpet-hero-slideshow .kerpet-slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; opacity: 0; animation: kerpetSlideshow 24s linear infinite; }
-      .kerpet-hero-slideshow .kerpet-slide:nth-child(1) { animation-delay: 0s; }
-      .kerpet-hero-slideshow .kerpet-slide:nth-child(2) { animation-delay: 4s; }
-      .kerpet-hero-slideshow .kerpet-slide:nth-child(3) { animation-delay: 8s; }
-      .kerpet-hero-slideshow .kerpet-slide:nth-child(4) { animation-delay: 12s; }
-      .kerpet-hero-slideshow .kerpet-slide:nth-child(5) { animation-delay: 16s; }
-      .kerpet-hero-slideshow .kerpet-slide:nth-child(6) { animation-delay: 20s; }
-
-      @keyframes kerpetSlideshow {
-        0%   { opacity: 0; transform: scale(1); }
-        4%   { opacity: 1; }
-        16%  { opacity: 1; }
-        20%  { opacity: 0; transform: scale(1.05); }
-        100% { opacity: 0; transform: scale(1); }
-      }
+      /* Hero: una sola imagen (antes era un slideshow de 6 fondos) */
+      .kerpet-hero-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: 0; }
 
       /* Hero subtitle glow */
       .cs_hero_subtitle { opacity: 0.92; line-height: 1.7; min-height: 85px; }
@@ -282,12 +248,42 @@
       /* Accessibility: sr-only */
       .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
-      /* A11y: prevent focusable elements in Slick cloned/hidden slides */
-      .slick-slide[aria-hidden="true"] a,
-      .slick-slide[aria-hidden="true"] button { pointer-events: none; }
+      /* Menú móvil: botón real (antes un span que agregaba jQuery) */
+      .cs_menu_toggle { background: none; border: 0; padding: 0; color: inherit; }
+      @media (max-width: 1199px) { .cs_nav .cs_nav_list.kerpet-nav-open { display: block; } }
 
-      /* Performance: use opacity instead of visibility for WOW.js animations */
-      .wow { visibility: visible !important; }
+      /* Acordeón del FAQ (antes slideUp/slideDown de jQuery) */
+      .kerpet-js .cs_accordian .cs_accordian_body { display: none; }
+      .kerpet-js .cs_accordian.active .cs_accordian_body { display: block; animation: kerpetFadeIn .3s ease both; }
+      .cs_accordian_head { cursor: pointer; }
+      .kerpet-accordion-btn { background: none; border: 0; padding: 0; margin: 0; width: 100%; font: inherit; color: inherit; text-align: left; text-transform: inherit; letter-spacing: inherit; cursor: pointer; }
+      .kerpet-accordion-btn:focus-visible { outline: 2px solid var(--kerpet-primary); outline-offset: 4px; border-radius: 4px; }
+
+      /* Tabs de establecimientos */
+      .cs_tab.active { animation: kerpetFadeIn .4s ease both; }
+
+      /* Planes: grid de 3 columnas (antes un slider); en tablet y móvil, scroll horizontal */
+      .kerpet-pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+      @media (max-width: 991px) {
+        .kerpet-pricing-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(85%, 340px); overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 16px; margin: -4px; }
+        .kerpet-pricing-grid > * { scroll-snap-align: start; }
+      }
+
+      /* Animaciones al hacer scroll (antes WOW.js y animate.css). La clase kerpet-js la pone el
+         script del <head>; main.js agrega kerpet-visible cuando el elemento entra en pantalla. */
+      @media (prefers-reduced-motion: no-preference) {
+        .kerpet-js .wow { opacity: 0; }
+        .kerpet-js .wow.kerpet-visible { opacity: 1; animation: kerpetFadeIn .8s ease both; }
+        .kerpet-js .wow.kerpet-visible.fadeInUp { animation-name: kerpetFadeInUp; }
+        .kerpet-js .wow.kerpet-visible.fadeInDown { animation-name: kerpetFadeInDown; }
+        .kerpet-js .wow.kerpet-visible.fadeInLeft { animation-name: kerpetFadeInLeft; }
+        .kerpet-js .wow.kerpet-visible.zoomIn { animation-name: kerpetZoomIn; }
+      }
+      @keyframes kerpetFadeIn { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes kerpetFadeInUp { from { opacity: 0; transform: translate3d(0, 40px, 0); } to { opacity: 1; transform: none; } }
+      @keyframes kerpetFadeInDown { from { opacity: 0; transform: translate3d(0, -40px, 0); } to { opacity: 1; transform: none; } }
+      @keyframes kerpetFadeInLeft { from { opacity: 0; transform: translate3d(-40px, 0, 0); } to { opacity: 1; transform: none; } }
+      @keyframes kerpetZoomIn { from { opacity: 0; transform: scale3d(.3, .3, .3); } 50% { opacity: 1; } to { opacity: 1; transform: none; } }
     </style>
 
     <!-- SEO: JSON-LD Organization -->
@@ -536,41 +532,6 @@
   </head>
 
   <body>
-    <!-- Noscript Fallback para SEO -->
-    <noscript>
-      <div style="padding: 40px; max-width: 900px; margin: 0 auto; font-family: sans-serif;">
-        <h1>Kerpet - Servicios Veterinarios en Línea en Monterrey</h1>
-        <p>Kerpet es la plataforma digital que conecta a dueños de mascotas con veterinarias, clínicas y servicios especializados de confianza en Monterrey, Nuevo León, México. Agenda citas veterinarias, encuentra especialistas, gestiona el perfil de tus mascotas y participa en eventos comunitarios.</p>
-        <h2>Nuestros Servicios</h2>
-        <ul>
-          <li><strong>Búsqueda de Veterinarias Cercanas:</strong> Encuentra clínicas veterinarias cerca de ti según ubicación y especialidad.</li>
-          <li><strong>Agenda de Citas Veterinarias:</strong> Agenda citas en tiempo real con doctores según disponibilidad.</li>
-          <li><strong>Gestión de Mascotas:</strong> Administra el perfil, historial médico y vacunas de tus mascotas.</li>
-          <li><strong>Eventos Comunitarios:</strong> Organiza y participa en eventos como adopciones, carreras y donaciones.</li>
-          <li><strong>Find My Pet:</strong> Reporta mascotas perdidas y recibe alertas geolocalizadas.</li>
-          <li><strong>Cotizaciones Veterinarias:</strong> Solicita cotizaciones de servicios y productos veterinarios.</li>
-        </ul>
-        <h2>Contacto</h2>
-        <p>Email: <a href="mailto:contacto@kerpet.com">contacto@kerpet.com</a></p>
-        <p>Teléfono: <a href="tel:+528123686540">812 368 6540</a></p>
-        <p>Ubicación: Monterrey, Nuevo León, México</p>
-        <p>Web: <a href="https://kerpet.com">kerpet.com</a></p>
-      </div>
-    </noscript>
-
-    <!-- Start Preloader -->
-    <div class="cs_preloader cs_accent_color_v1">
-      <div class="cs_preloader_in">
-        <div class="cs_wave_first">
-          <svg enable-background="new 0 0 300.08 300.08" viewBox="0 0 300.08 300.08" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cargando Kerpet"><g><path d="m293.26 184.14h-82.877l-12.692-76.138c-.546-3.287-3.396-5.701-6.718-5.701-.034 0-.061 0-.089 0-3.369.027-6.199 2.523-6.677 5.845l-12.507 87.602-14.874-148.69c-.355-3.43-3.205-6.056-6.643-6.138-.048 0-.096 0-.143 0-3.39 0-6.274 2.489-6.752 5.852l-19.621 137.368h-9.405l-12.221-42.782c-.866-3.028-3.812-5.149-6.8-4.944-3.13.109-5.777 2.332-6.431 5.395l-8.941 42.332h-73.049c-3.771 0-6.82 3.049-6.82 6.82 0 3.778 3.049 6.82 6.82 6.82h78.566c3.219 0 6.002-2.251 6.67-5.408l4.406-20.856 6.09 21.313c.839 2.939 3.526 4.951 6.568 4.951h20.46c3.396 0 6.274-2.489 6.752-5.845l12.508-87.596 14.874 148.683c.355 3.437 3.205 6.056 6.643 6.138h.143c3.39 0 6.274-2.489 6.752-5.845l14.227-99.599 6.397 38.362c.546 3.287 3.396 5.702 6.725 5.702h88.66c3.771 0 6.82-3.049 6.82-6.82-.001-3.772-3.05-6.821-6.821-6.821z"></path></g></svg>
-        </div>
-        <div class="cs_wave_second">
-          <svg enable-background="new 0 0 300.08 300.08" viewBox="0 0 300.08 300.08" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><g><path d="m293.26 184.14h-82.877l-12.692-76.138c-.546-3.287-3.396-5.701-6.718-5.701-.034 0-.061 0-.089 0-3.369.027-6.199 2.523-6.677 5.845l-12.507 87.602-14.874-148.69c-.355-3.43-3.205-6.056-6.643-6.138-.048 0-.096 0-.143 0-3.39 0-6.274 2.489-6.752 5.852l-19.621 137.368h-9.405l-12.221-42.782c-.866-3.028-3.812-5.149-6.8-4.944-3.13.109-5.777 2.332-6.431 5.395l-8.941 42.332h-73.049c-3.771 0-6.82 3.049-6.82 6.82 0 3.778 3.049 6.82 6.82 6.82h78.566c3.219 0 6.002-2.251 6.67-5.408l4.406-20.856 6.09 21.313c.839 2.939 3.526 4.951 6.568 4.951h20.46c3.396 0 6.274-2.489 6.752-5.845l12.508-87.596 14.874 148.683c.355 3.437 3.205 6.056 6.643 6.138h.143c3.39 0 6.274-2.489 6.752-5.845l14.227-99.599 6.397 38.362c.546 3.287 3.396 5.702 6.725 5.702h88.66c3.771 0 6.82-3.049 6.82-6.82-.001-3.772-3.05-6.821-6.821-6.821z"></path></g></svg>
-        </div>
-      </div>
-    </div>
-    <!-- End Preloader -->
-
     <!-- Start Header Section -->
     <header class="cs_site_header cs_style_1 cs_sticky_header" role="banner">
       <div class="cs_top_header cs_accent_bg_v1">
@@ -599,10 +560,10 @@
           <div class="cs_main_header_in">
             <div class="cs_main_header_left">
               <a class="cs_site_branding" href="/" aria-label="Kerpet - Ir al inicio">
-                <img src="/assets/images/logo_kerpetLineal.webp?v=20261220" alt="Kerpet - Plataforma digital de servicios veterinarios" width="150" height="45" loading="eager">
+                <img src="/assets/images/logo_kerpetLineal.webp?v=20261220" alt="Kerpet - Plataforma digital de servicios veterinarios" width="150" height="47" loading="eager">
               </a>
               <nav class="cs_nav cs_primary_font" aria-label="Navegación principal">
-                <ul class="cs_nav_list cs_fs_18">
+                <ul class="cs_nav_list cs_fs_18" id="kerpet-nav-list">
                   <li><a href="#home">Inicio</a></li>
                   <li><a href="#about">Nosotros</a></li>
                   <li><a href="#features">Servicios</a></li>
@@ -611,6 +572,7 @@
                   <li><a href="#faq">FAQ</a></li>
                   <li><a href="#contact">Contacto</a></li>
                 </ul>
+                <button class="cs_menu_toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="kerpet-nav-list"><span></span></button>
               </nav>
             </div>
             <div class="cs_main_header_right cs_accent_color_v1">
@@ -634,21 +596,13 @@
     <!-- Start Hero Section -->
     <section class="cs_hero cs_style_1 position-relative" id="home" aria-label="Sección principal de Kerpet">
       <div class="cs_hero_top cs_bg_filled cs_primary_bg">
-        <!-- Hero Slideshow -->
-        <div class="kerpet-hero-slideshow" aria-hidden="true">
-          <div class="kerpet-slide" style="background-image: url('/assets/images/gallery_8.webp?v=20261220');"></div>
-          <div class="kerpet-slide" style="background-image: url('/assets/images/gallery_9.webp?v=20261220');"></div>
-          <div class="kerpet-slide" style="background-image: url('/assets/images/gallery_10.webp?v=20261220');"></div>
-          <div class="kerpet-slide" style="background-image: url('/assets/images/gallery_11.webp?v=20261220');"></div>
-          <div class="kerpet-slide" style="background-image: url('/assets/images/gallery_111.webp?v=20261220');"></div>
-          <div class="kerpet-slide" style="background-image: url('/assets/images/gallery_1111.webp?v=20261220');"></div>
-        </div>
+        <img class="kerpet-hero-img" src="/assets/images/hero-910.webp?v=20261220" srcset="/assets/images/hero-480.webp?v=20261220 480w, /assets/images/hero-910.webp?v=20261220 910w" sizes="100vw" width="910" height="704" alt="" fetchpriority="high">
         <div class="container">
           <div class="row cs_gap_y_30 align-items-center">
             <div class="col-lg-6">
               <div class="cs_hero_text">
-                <span class="kerpet-badge wow fadeInDown">Plataforma veterinaria en Monterrey</span>
-                <h1 class="cs_hero_title cs_fs_60 cs_semibold cs_white_color wow fadeInDown">Conectamos a tu mascota con el <span class="kerpet-gradient-text">mejor cuidado veterinario</span></h1>
+                <span class="kerpet-badge">Plataforma veterinaria en Monterrey</span>
+                <h1 class="cs_hero_title cs_fs_60 cs_semibold cs_white_color">Conectamos a tu mascota con el <span class="kerpet-gradient-text">mejor cuidado veterinario</span></h1>
                 <p class="cs_hero_subtitle cs_fs_18 cs_white_color">Kerpet es la plataforma integral que conecta a dueños de mascotas con veterinarias y especialistas de confianza. Agenda citas, encuentra servicios cercanos y participa en una comunidad dedicada al bienestar animal.</p>
                 <div class="d-flex gap-3 flex-wrap" style="margin-top: 28px;">
                   <a href="https://wa.me/528123686540?text=Hola,%20me%20interesa%20saber%20más%20sobre%20Kerpet" class="cs_btn cs_style_1 cs_fs_18 cs_semibold cs_accent_bg_v1 cs_white_color" rel="noopener noreferrer">
@@ -660,7 +614,7 @@
                 </div>
               </div>
               <div class="cs_hero_shape1 position-absolute">
-                <img src="/assets/images/hero_shape_2.webp?v=20261220" alt="" width="200" height="200" loading="lazy" aria-hidden="true">
+                <img src="/assets/images/hero_shape_2.webp?v=20261220" alt="" width="200" height="248" loading="lazy" aria-hidden="true">
               </div>
             </div>
           
@@ -674,7 +628,7 @@
           <div class="cs_features_list cs_style_1">
             <div class="cs_iconbox cs_style_1">
               <div class="cs_iconbox_icon">
-                <img src="/assets/images/icons/feature_logo_1.png?v=20261220" alt="Icono de clínicas veterinarias en Kerpet" width="60" height="60" loading="lazy">
+                <img src="/assets/images/icons/feature_logo_1.webp?v=20261220" alt="Icono de clínicas veterinarias en Kerpet" width="60" height="58" loading="lazy">
               </div>
               <div class="cs_iconbox_info text-end">
                 <h3 class="cs_iconbox_title cs_fs_24 cs_bold mb-0">Clínicas veterinarias</h3>
@@ -682,7 +636,7 @@
             </div>
             <div class="cs_iconbox cs_style_1">
               <div class="cs_iconbox_icon">
-                <img src="/assets/images/icons/feature_logo_2.png?v=20261220" alt="Icono de distribuidores de alimento y accesorios" width="60" height="60" loading="lazy">
+                <img src="/assets/images/icons/feature_logo_2.webp?v=20261220" alt="Icono de distribuidores de alimento y accesorios" width="60" height="60" loading="lazy">
               </div>
               <div class="cs_iconbox_info text-end">
                 <h3 class="cs_iconbox_title cs_fs_24 cs_bold mb-0">Tiendas de alimento y accesorios</h3>
@@ -690,7 +644,7 @@
             </div>
             <div class="cs_iconbox cs_style_1">
               <div class="cs_iconbox_icon">
-                <img src="/assets/images/icons/feature_logo_3.png?v=20261220" alt="Icono de cuidado y atención diaria para mascotas" width="60" height="60" loading="lazy">
+                <img src="/assets/images/icons/feature_logo_3.webp?v=20261220" alt="Icono de cuidado y atención diaria para mascotas" width="60" height="61" loading="lazy">
               </div>
               <div class="cs_iconbox_info text-end">
                 <h3 class="cs_iconbox_title cs_fs_24 cs_bold mb-0">Cuidado y atención diaria</h3>
@@ -698,7 +652,7 @@
             </div>
             <div class="cs_iconbox cs_style_1">
               <div class="cs_iconbox_icon">
-                <img src="/assets/images/icons/feature_logo_4.png?v=20261220" alt="Icono de adiestramiento y educación canina" width="60" height="60" loading="lazy">
+                <img src="/assets/images/icons/feature_logo_4.webp?v=20261220" alt="Icono de adiestramiento y educación canina" width="60" height="60" loading="lazy">
               </div>
               <div class="cs_iconbox_info text-end">
                 <h3 class="cs_iconbox_title cs_fs_24 cs_bold mb-0">Adiestramiento y educación</h3>
@@ -717,7 +671,7 @@
         <div class="row cs_gap_y_40 align-items-md-start align-items-center">
           <div class="col-lg-5">
             <div class="cs_about_thumb wow fadeInLeft">
-              <img src="/assets/images/isotipo_kerpet.webp?v=20261220" alt="Kerpet - Isotipo de la plataforma veterinaria" width="600" height="600" loading="lazy" decoding="async">
+              <img src="/assets/images/isotipo_kerpet.webp?v=20261220" alt="Kerpet - Isotipo de la plataforma veterinaria" width="600" height="605" loading="lazy" decoding="async">
             </div>
           </div>
           <div class="col-lg-7 cs_pl_65 position-relative">
@@ -753,7 +707,7 @@
                 </a>
               </div>
               <div class="cs_dog_img position-absolute wow zoomIn">
-                <img src="/assets/images/dog.webp?v=20261220" alt="" width="120" height="120" loading="lazy" aria-hidden="true">
+                <img src="/assets/images/dog.webp?v=20261220" alt="" width="120" height="86" loading="lazy" aria-hidden="true">
               </div>
             </div>
           </div>
@@ -769,7 +723,7 @@
       <div class="container">
         <div class="cs_section_heading cs_style_1 text-center">
           <h3 class="cs_section_title_up cs_accent_color_v1 cs_semibold cs_fs_24" style="font-size: 2rem !important;font-weight: bold;">Nuestros Servicios</h3>
-          <h2 class="cs_section_title cs_semibold cs_fs_45 wow fadeInUp mb-0">Todo lo que tu mascota necesita<br>en un solo lugar</h2>
+          <h2 class="cs_section_title cs_semibold cs_fs_45 wow fadeInUp mb-0">Todo lo que tu mascota necesita <br>en un solo lugar</h2>
         </div>
         <div class="cs_height_63 cs_height_lg_40"></div>
         <div class="row cs_gap_y_30">
@@ -827,7 +781,7 @@
       <div class="container">
         <div class="cs_section_heading cs_style_1 text-center">
           <h3 class="cs_section_title_up cs_accent_color_v1 cs_semibold cs_fs_24" style="font-size: 2rem !important;font-weight: bold;">Cómo Funciona</h3>
-          <h2 class="cs_section_title cs_semibold cs_fs_45 wow fadeInUp mb-0">Tres pasos para cuidar<br>a tu mascota</h2>
+          <h2 class="cs_section_title cs_semibold cs_fs_45 wow fadeInUp mb-0">Tres pasos para cuidar <br>a tu mascota</h2>
         </div>
         <div class="cs_height_63 cs_height_lg_40"></div>
         <div class="row cs_gap_y_30">
@@ -879,7 +833,7 @@
       <div class="container">
         <div class="cs_section_heading cs_style_1 text-center">
           <h3 class="cs_section_title_up cs_accent_color_v1 cs_semibold cs_fs_24" style="font-size: 2rem !important;font-weight: bold;">Establecimientos</h3>
-          <h2 class="cs_section_title cs_semibold cs_fs_45 wow fadeInUp mb-0">Conectamos a todos los establecimientos<br>dedicados al bienestar de las mascotas</h2>
+          <h2 class="cs_section_title cs_semibold cs_fs_45 wow fadeInUp mb-0">Conectamos a todos los establecimientos <br>dedicados al bienestar de las mascotas</h2>
         </div>
         <div class="cs_height_63 cs_height_lg_40"></div>
       </div>
@@ -938,7 +892,7 @@
                   </div>
                   <div class="col-lg-5 text-end">
                     <div class="cs_card_thumb cs_radius_5">
-                      <img src="/assets/images/veterinaria.webp?v=20261220" alt="Clínica veterinaria registrada en Kerpet" width="470" height="400" loading="lazy" decoding="async">
+                      <img src="/assets/images/veterinaria.webp?v=20261220" alt="Clínica veterinaria registrada en Kerpet" width="470" height="313" loading="lazy" decoding="async">
                     </div>
                   </div>
                 </div>
@@ -962,7 +916,7 @@
                     </div>
                   </div>
                   <div class="col-lg-5 text-end">
-                    <div class="cs_card_thumb cs_radius_5"><img src="/assets/images/petshop.webp?v=20261220" alt="Pet shop registrada en Kerpet" width="470" height="400" loading="lazy" decoding="async"></div>
+                    <div class="cs_card_thumb cs_radius_5"><img src="/assets/images/petshop.webp?v=20261220" alt="Pet shop registrada en Kerpet" width="470" height="313" loading="lazy" decoding="async"></div>
                   </div>
                 </div>
               </div>
@@ -985,7 +939,7 @@
                     </div>
                   </div>
                   <div class="col-lg-5 text-end">
-                    <div class="cs_card_thumb cs_radius_5"><img src="/assets/images/hotelparamascotas.webp?v=20261220" alt="Hotel para mascotas registrado en Kerpet" width="470" height="400" loading="lazy" decoding="async"></div>
+                    <div class="cs_card_thumb cs_radius_5"><img src="/assets/images/hotelparamascotas.webp?v=20261220" alt="Hotel para mascotas registrado en Kerpet" width="470" height="313" loading="lazy" decoding="async"></div>
                   </div>
                 </div>
               </div>
@@ -1008,7 +962,7 @@
                     </div>
                   </div>
                   <div class="col-lg-5 text-end">
-                    <div class="cs_card_thumb cs_radius_5"><img src="/assets/images/entrenamientocanino.webp?v=20261220" alt="Centro de adiestramiento canino registrado en Kerpet" width="470" height="400" loading="lazy" decoding="async"></div>
+                    <div class="cs_card_thumb cs_radius_5"><img src="/assets/images/entrenamientocanino.webp?v=20261220" alt="Centro de adiestramiento canino registrado en Kerpet" width="470" height="313" loading="lazy" decoding="async"></div>
                   </div>
                 </div>
               </div>
@@ -1031,7 +985,7 @@
                     </div>
                   </div>
                   <div class="col-lg-5 text-end">
-                    <div class="cs_card_thumb cs_radius_5"><img src="/assets/images/refugioparamascotas.webp?v=20261220" alt="Refugio de mascotas registrado en Kerpet" width="470" height="400" loading="lazy" decoding="async"></div>
+                    <div class="cs_card_thumb cs_radius_5"><img src="/assets/images/refugioparamascotas.webp?v=20261220" alt="Refugio de mascotas registrado en Kerpet" width="470" height="313" loading="lazy" decoding="async"></div>
                   </div>
                 </div>
               </div>
@@ -1044,27 +998,20 @@
     <!-- End Establishments Section -->
 
     <!-- Start Pricing Section -->
-    <section class="cs_slider cs_style_1" id="pricing" style="background: var(--kerpet-gray);" aria-label="Planes y precios de Kerpet">
+    <section id="pricing" style="background: var(--kerpet-gray);" aria-label="Planes y precios de Kerpet">
       <div class="cs_height_120 cs_height_lg_80"></div>
       <div class="container">
-        <div class="cs_slider_heading d-flex align-items-center justify-content-between">
-          <div class="cs_section_heading cs_style_1">
-            <h3 class="cs_section_title_up cs_semibold cs_fs_24 cs_accent_color_v1" style="font-size: 2rem !important;font-weight: bold;">Planes de Suscripción</h3>
-            <h2 class="cs_section_title cs_semibold cs_fs_45 mb-0">Elige el plan ideal<br>para tu establecimiento</h2>
-          </div>
-          <div class="cs_slider_arrows cs_style_1 cs_hide_mobile wow fadeInUp">
-            <div class="cs_left_arrow cs_slider_arrow cs_accent_color_v1 cs_center slick-arrow" role="button" tabindex="0" aria-label="Plan anterior"><i class="fa-solid fa-chevron-left"></i></div>
-            <div class="cs_right_arrow cs_slider_arrow cs_accent_color_v1 cs_center slick-arrow" role="button" tabindex="0" aria-label="Plan siguiente"><i class="fa-solid fa-chevron-right"></i></div>
-          </div>
+        <div class="cs_section_heading cs_style_1">
+          <h3 class="cs_section_title_up cs_semibold cs_fs_24 cs_accent_color_v1" style="font-size: 2rem !important;font-weight: bold;">Planes de Suscripción</h3>
+          <h2 class="cs_section_title cs_semibold cs_fs_45 mb-0">Elige el plan ideal <br>para tu establecimiento</h2>
         </div>
         <div class="cs_height_60 cs_height_lg_40"></div>
-        <div class="cs_slider_container" data-autoplay="0" data-loop="1" data-speed="600" data-center="0" data-slides-per-view="responsive" data-xxs-slides="1" data-xs-slides="1" data-sm-slides="2" data-md-slides="2" data-lg-slides="3" data-add-slides="3">
-          <div class="cs_slider_wrapper">
+        <div class="kerpet-pricing-grid">
             <!-- Plan Chihuahua -->
-            <div class="slick_slide_in">
-              <div class="cs_pricing_table cs_style_1 cs_radius_5 cs_bg_filed position-relative" data-src="/assets/images/pricing_bg2.webp?v=20261220">
-                <div class="cs_pricing_overlay cs_primary_bg cs_bg_filed cs_radius_5" data-src="/assets/images/logo_kerpetLineal.webp?v=20261220"></div>
-                <img src="/assets/images/chihuahua.webp?v=20261220" alt="Plan Chihuahua" class="kerpet-pricing-dog" loading="lazy" width="70" height="70">
+            <div class="kerpet-pricing-item">
+              <div class="cs_pricing_table cs_style_1 cs_radius_5 cs_bg_filed position-relative" style="background-image: url('/assets/images/pricing_bg2.webp?v=20261220');">
+                <div class="cs_pricing_overlay cs_primary_bg cs_bg_filed cs_radius_5" style="background-image: url('/assets/images/logo_kerpetLineal.webp?v=20261220');"></div>
+                <img src="/assets/images/chihuahua.webp?v=20261220" alt="Plan Chihuahua" class="kerpet-pricing-dog" loading="lazy" width="70" height="47">
                 <div class="cs_pricing_info">
                   <h2 class="cs_price cs_accent_color_v1 cs_fs_45 cs_medium">$250 <small style="font-size:18px;">MXN/mes</small></h2>
                   <h3 class="cs_pricing_title cs_fs_28 cs_semibold mb-0">Chihuahua</h3>
@@ -1084,10 +1031,10 @@
               </div>
             </div>
             <!-- Plan Beagle -->
-            <div class="slick_slide_in">
-              <div class="cs_pricing_table cs_style_1 cs_radius_5 cs_bg_filed position-relative" data-src="/assets/images/pricing_bg2.webp?v=20261220">
-                <div class="cs_pricing_overlay cs_primary_bg cs_bg_filed cs_radius_5" data-src="/assets/images/logo_kerpetLineal.webp?v=20261220"></div>
-                <img src="/assets/images/beagle.webp?v=20261220" alt="Plan Beagle" class="kerpet-pricing-dog" loading="lazy" width="70" height="70">
+            <div class="kerpet-pricing-item">
+              <div class="cs_pricing_table cs_style_1 cs_radius_5 cs_bg_filed position-relative" style="background-image: url('/assets/images/pricing_bg2.webp?v=20261220');">
+                <div class="cs_pricing_overlay cs_primary_bg cs_bg_filed cs_radius_5" style="background-image: url('/assets/images/logo_kerpetLineal.webp?v=20261220');"></div>
+                <img src="/assets/images/beagle.webp?v=20261220" alt="Plan Beagle" class="kerpet-pricing-dog" loading="lazy" width="70" height="47">
                 <div class="cs_pricing_info">
                   <h2 class="cs_price cs_accent_color_v1 cs_fs_45 cs_medium">$600 <small style="font-size:18px;">MXN/mes</small></h2>
                   <h3 class="cs_pricing_title cs_fs_28 cs_semibold mb-0">Beagle</h3>
@@ -1107,10 +1054,10 @@
               </div>
             </div>
             <!-- Plan Husky -->
-            <div class="slick_slide_in">
-              <div class="cs_pricing_table cs_style_1 cs_radius_5 cs_bg_filed position-relative" data-src="/assets/images/pricing_bg2.webp?v=20261220">
-                <div class="cs_pricing_overlay cs_primary_bg cs_bg_filed cs_radius_5" data-src="/assets/images/logo_kerpetLineal.webp?v=20261220"></div>
-                <img src="/assets/images/husky.webp?v=20261220" alt="Plan Husky" class="kerpet-pricing-dog" loading="lazy" width="70" height="70">
+            <div class="kerpet-pricing-item">
+              <div class="cs_pricing_table cs_style_1 cs_radius_5 cs_bg_filed position-relative" style="background-image: url('/assets/images/pricing_bg2.webp?v=20261220');">
+                <div class="cs_pricing_overlay cs_primary_bg cs_bg_filed cs_radius_5" style="background-image: url('/assets/images/logo_kerpetLineal.webp?v=20261220');"></div>
+                <img src="/assets/images/husky.webp?v=20261220" alt="Plan Husky" class="kerpet-pricing-dog" loading="lazy" width="70" height="47">
                 <div class="cs_pricing_info">
                   <h2 class="cs_price cs_accent_color_v1 cs_fs_45 cs_medium">$850 <small style="font-size:18px;">MXN/mes</small></h2>
                   <h3 class="cs_pricing_title cs_fs_28 cs_semibold mb-0">Husky</h3>
@@ -1129,11 +1076,6 @@
                 </div>
               </div>
             </div>
-          </div>
-          <div class="cs_slider_arrows cs_style_1 cs_hide_desktop">
-            <div class="cs_left_arrow cs_slider_arrow cs_accent_color_v1 cs_center slick-arrow" role="button" tabindex="0" aria-label="Plan anterior"><i class="fa-solid fa-chevron-left"></i></div>
-            <div class="cs_right_arrow cs_slider_arrow cs_accent_color_v1 cs_center slick-arrow" role="button" tabindex="0" aria-label="Plan siguiente"><i class="fa-solid fa-chevron-right"></i></div>
-          </div>
         </div>
       </div>
       <div class="cs_height_120 cs_height_lg_80"></div>
@@ -1155,34 +1097,34 @@
                 <i class="fa-brands fa-whatsapp" style="margin-right:8px;"></i> Pregúntanos
               </a>
               <div class="cs_height_25 cs_height_lg_15"></div>
-              <img src="/assets/images/dudas.webp?v=20261220" alt="¿Tienes dudas? Kerpet te ayuda" loading="lazy" width="500" height="500" style="max-width:50%; height:auto; display:block;">
+              <img src="/assets/images/dudas.webp?v=20261220" alt="¿Tienes dudas? Kerpet te ayuda" loading="lazy" width="500" height="750" style="max-width:50%; height:auto; display:block;">
             </div>
           </div>
           <div class="col-lg-7">
             <div class="cs_accordian_wrap">
               <div class="cs_accordian cs_style_1 cs_white_bg active">
-                <h3 class="cs_accordian_head cs_fs_18 cs_medium mb-0">¿Qué es Kerpet y cómo funciona?<span class="cs_accordian_toggle cs_center"><i class="fa-regular fa-eye"></i><i class="fa-regular fa-eye-slash"></i></span></h3>
-                <div class="cs_accordian_body">Kerpet es una plataforma digital que conecta a dueños de mascotas con veterinarias, clínicas y negocios de mascotas de confianza. Puedes buscar establecimientos cercanos, agendar citas, gestionar el perfil de tu mascota y participar en eventos comunitarios, todo desde un solo lugar.</div>
+                <h3 class="cs_accordian_head cs_fs_18 cs_medium mb-0"><button type="button" class="kerpet-accordion-btn" aria-expanded="true" aria-controls="faq-1">¿Qué es Kerpet y cómo funciona?<span class="cs_accordian_toggle cs_center" aria-hidden="true"><i class="fa-regular fa-eye"></i><i class="fa-regular fa-eye-slash"></i></span></button></h3>
+                <div class="cs_accordian_body" id="faq-1">Kerpet es una plataforma digital que conecta a dueños de mascotas con veterinarias, clínicas y negocios de mascotas de confianza. Puedes buscar establecimientos cercanos, agendar citas, gestionar el perfil de tu mascota y participar en eventos comunitarios, todo desde un solo lugar.</div>
               </div>
               <div class="cs_accordian cs_style_1 cs_white_bg">
-                <h3 class="cs_accordian_head cs_fs_18 cs_medium mb-0">¿Cómo puedo agendar una cita veterinaria?<span class="cs_accordian_toggle cs_center"><i class="fa-regular fa-eye"></i><i class="fa-regular fa-eye-slash"></i></span></h3>
-                <div class="cs_accordian_body">Desde la app de Kerpet puedes buscar veterinarias por especialidad y ubicación, seleccionar al doctor y horario disponible, y confirmar tu cita en tiempo real. Recibirás recordatorios automáticos para que no olvides tu consulta.</div>
+                <h3 class="cs_accordian_head cs_fs_18 cs_medium mb-0"><button type="button" class="kerpet-accordion-btn" aria-expanded="false" aria-controls="faq-2">¿Cómo puedo agendar una cita veterinaria?<span class="cs_accordian_toggle cs_center" aria-hidden="true"><i class="fa-regular fa-eye"></i><i class="fa-regular fa-eye-slash"></i></span></button></h3>
+                <div class="cs_accordian_body" id="faq-2">Desde la app de Kerpet puedes buscar veterinarias por especialidad y ubicación, seleccionar al doctor y horario disponible, y confirmar tu cita en tiempo real. Recibirás recordatorios automáticos para que no olvides tu consulta.</div>
               </div>
               <div class="cs_accordian cs_style_1 cs_white_bg">
-                <h3 class="cs_accordian_head cs_fs_18 cs_medium mb-0">¿Cómo registro mi veterinaria o negocio?<span class="cs_accordian_toggle cs_center"><i class="fa-regular fa-eye"></i><i class="fa-regular fa-eye-slash"></i></span></h3>
-                <div class="cs_accordian_body">Puedes registrar tu establecimiento contactándonos por WhatsApp al 812 368 6540 o mediante el formulario de contacto. Aceptamos veterinarias, pet shops, hoteles para mascotas, centros de adiestramiento y refugios. Planes desde $250 MXN mensuales.</div>
+                <h3 class="cs_accordian_head cs_fs_18 cs_medium mb-0"><button type="button" class="kerpet-accordion-btn" aria-expanded="false" aria-controls="faq-3">¿Cómo registro mi veterinaria o negocio?<span class="cs_accordian_toggle cs_center" aria-hidden="true"><i class="fa-regular fa-eye"></i><i class="fa-regular fa-eye-slash"></i></span></button></h3>
+                <div class="cs_accordian_body" id="faq-3">Puedes registrar tu establecimiento contactándonos por WhatsApp al 812 368 6540 o mediante el formulario de contacto. Aceptamos veterinarias, pet shops, hoteles para mascotas, centros de adiestramiento y refugios. Planes desde $250 MXN mensuales.</div>
               </div>
               <div class="cs_accordian cs_style_1 cs_white_bg">
-                <h3 class="cs_accordian_head cs_fs_18 cs_medium mb-0">¿Qué es la funcionalidad Find My Pet?<span class="cs_accordian_toggle cs_center"><i class="fa-regular fa-eye"></i><i class="fa-regular fa-eye-slash"></i></span></h3>
-                <div class="cs_accordian_body">Find My Pet permite reportar mascotas perdidas y enviar alertas geolocalizadas a otros usuarios dentro de un radio cercano. Si alguien ve a tu mascota, puede notificarte al instante, aumentando las posibilidades de reencuentro.</div>
+                <h3 class="cs_accordian_head cs_fs_18 cs_medium mb-0"><button type="button" class="kerpet-accordion-btn" aria-expanded="false" aria-controls="faq-4">¿Qué es la funcionalidad Find My Pet?<span class="cs_accordian_toggle cs_center" aria-hidden="true"><i class="fa-regular fa-eye"></i><i class="fa-regular fa-eye-slash"></i></span></button></h3>
+                <div class="cs_accordian_body" id="faq-4">Find My Pet permite reportar mascotas perdidas y enviar alertas geolocalizadas a otros usuarios dentro de un radio cercano. Si alguien ve a tu mascota, puede notificarte al instante, aumentando las posibilidades de reencuentro.</div>
               </div>
               <div class="cs_accordian cs_style_1 cs_white_bg">
-                <h3 class="cs_accordian_head cs_fs_18 cs_medium mb-0">¿En qué ciudades está disponible Kerpet?<span class="cs_accordian_toggle cs_center"><i class="fa-regular fa-eye"></i><i class="fa-regular fa-eye-slash"></i></span></h3>
-                <div class="cs_accordian_body">Actualmente Kerpet opera en Monterrey, Nuevo León y su zona metropolitana. Estamos en expansión y próximamente llegaremos a más ciudades de México. ¡Síguenos en redes sociales para novedades!</div>
+                <h3 class="cs_accordian_head cs_fs_18 cs_medium mb-0"><button type="button" class="kerpet-accordion-btn" aria-expanded="false" aria-controls="faq-5">¿En qué ciudades está disponible Kerpet?<span class="cs_accordian_toggle cs_center" aria-hidden="true"><i class="fa-regular fa-eye"></i><i class="fa-regular fa-eye-slash"></i></span></button></h3>
+                <div class="cs_accordian_body" id="faq-5">Actualmente Kerpet opera en Monterrey, Nuevo León y su zona metropolitana. Estamos en expansión y próximamente llegaremos a más ciudades de México. ¡Síguenos en redes sociales para novedades!</div>
               </div>
               <div class="cs_accordian cs_style_1 cs_white_bg">
-                <h3 class="cs_accordian_head cs_fs_18 cs_medium mb-0">¿Kerpet es gratuito para dueños de mascotas?<span class="cs_accordian_toggle cs_center"><i class="fa-regular fa-eye"></i><i class="fa-regular fa-eye-slash"></i></span></h3>
-                <div class="cs_accordian_body">Sí, el uso de Kerpet es completamente gratuito para dueños de mascotas. Puedes registrar a tu mascota, buscar veterinarias, agendar citas, participar en eventos y usar Find My Pet sin costo. Los planes de suscripción son exclusivos para establecimientos.</div>
+                <h3 class="cs_accordian_head cs_fs_18 cs_medium mb-0"><button type="button" class="kerpet-accordion-btn" aria-expanded="false" aria-controls="faq-6">¿Kerpet es gratuito para dueños de mascotas?<span class="cs_accordian_toggle cs_center" aria-hidden="true"><i class="fa-regular fa-eye"></i><i class="fa-regular fa-eye-slash"></i></span></button></h3>
+                <div class="cs_accordian_body" id="faq-6">Sí, el uso de Kerpet es completamente gratuito para dueños de mascotas. Puedes registrar a tu mascota, buscar veterinarias, agendar citas, participar en eventos y usar Find My Pet sin costo. Los planes de suscripción son exclusivos para establecimientos.</div>
               </div>
             </div>
           </div>
@@ -1198,7 +1140,7 @@
       <div class="container">
         <div class="cs_section_heading cs_style_1 text-center">
           <h3 class="cs_section_title_up cs_accent_color_v1 cs_semibold cs_fs_24 wow fadeInDown" style="font-size: 2rem !important;font-weight: bold;">Contáctanos</h3>
-          <h2 class="cs_section_title cs_semibold cs_fs_45 mb-0">¿Tienes alguna duda o quieres ser socio?<br>Escríbenos y te responderemos pronto</h2>
+          <h2 class="cs_section_title cs_semibold cs_fs_45 mb-0">¿Tienes alguna duda o quieres ser socio? <br>Escríbenos y te responderemos pronto</h2>
         </div>
         <div class="cs_height_45 cs_height_lg_30"></div>
         <form action="https://api.web3forms.com/submit" method="POST" class="cs_contact_form row cs_gap_y_24" id="cs_form" aria-label="Formulario de contacto">
@@ -1250,14 +1192,14 @@
     </main>
 
     <!-- Start Footer -->
-    <footer class="cs_footer cs_style_1 cs_bg_filed cs_primary_bg" data-src="/assets/images/feature_list_bg.webp?v=20261220" role="contentinfo">
+    <footer class="cs_footer cs_style_1 cs_bg_filed cs_primary_bg" style="background-image: url('/assets/images/feature_list_bg.webp?v=20261220');" role="contentinfo">
       <div class="container">
         <div class="cs_height_50 cs_height_lg_30"></div>
         <div class="cs_footer_main">
           <div class="row cs_gap_y_20">
             <div class="col-lg-4">
               <div class="cs_footer_widget cs_text_widget">
-                <img src="/assets/images/logofooter.webp?v=20261220" alt="Kerpet - Logo" width="200" height="40" loading="lazy" style="margin: 0;">
+                <img src="/assets/images/logofooter.webp?v=20261220" alt="Kerpet - Logo" width="200" height="133" loading="lazy" style="margin: 0;">
                 <div class="cs_height_10 cs_height_lg_8"></div>
                 <p class="cs_white_color" style="opacity:0.85;">Kerpet conecta a dueños de mascotas con veterinarias y servicios de confianza. Nuestras redes también son comunidad para proteger animales.</p>
                 <h3 class="cs_fs_24 cs_white_color cs_semibold">¡Síguenos!</h3>
@@ -1391,22 +1333,5 @@
       </div>
     </div>
 
-    <!-- Scripts -->
-    <script src="/assets/js/jquery-3.6.0.min.js?v=20261220"></script>
-    <script src="/assets/js/jquery.slick.min.js?v=20261220" defer></script>
-    <script src="/assets/js/wow.min.js?v=20261220" defer></script>
-    <script src="/assets/js/light_gallery.min.js?v=20261220" defer></script>
-    <script src="/assets/js/odometer.js?v=20261220" defer></script>
-    <script src="/assets/js/isotope.pkg.min.js?v=20261220" defer></script>
-    <script src="/assets/js/jquery-timepicker.min.js?v=20261220" defer></script>
-    <script src="/assets/js/jquery-ui.min.js?v=20261220" defer></script>
-    <script src="/assets/js/select2.min.js?v=20261220" defer></script>
-    <script src="/assets/js/animated-text.min.js?v=20261220" defer></script>
-    <script src="/assets/js/ripple.min.js?v=20261220" defer></script>
-    <script src="/assets/js/YTPlayer.min.js?v=20261220" defer></script>
-    <script src="/assets/js/main.js?v=20261220" defer></script>
-
-    <!-- Modal Scripts -->
-    <script src="/assets/js/modals.js?v=20261220" defer></script>
   </body>
 </html>
