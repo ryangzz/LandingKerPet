@@ -1,55 +1,50 @@
-# Kerpet - Netlify Configuration
-# https://www.kerpet.com
-
+# Kerpet - https://kerpet.com
+#
+# ===== Build =====
+# Sitio estático sin build: Netlify publica public/ tal cual.
+# Todo lo que está fuera de public/ (AGENTS.md, contexto.md, SEO-INstrucciones.md, respaldos) NO se publica.
 [build]
-  publish = "."
+  command = ""
+  publish = "public"
 
-# Security Headers
+# ===== Cabeceras de seguridad =====
+# CSP: si se agrega un servicio externo (scripts, fuentes, formularios), sumarlo aquí.
+# Web3Forms recibe el formulario de contacto (connect-src y form-action).
+# GA4 también envía a www.google.com y *.g.doubleclick.net; sin ellos se pierden datos.
 [[headers]]
   for = "/*"
   [headers.values]
-    Access-Control-Allow-Origin = "*"
-    Access-Control-Allow-Methods = "GET, POST, OPTIONS"
-    Access-Control-Allow-Headers = "Content-Type, Authorization"
     X-Frame-Options = "SAMEORIGIN"
     X-Content-Type-Options = "nosniff"
-    X-XSS-Protection = "1; mode=block"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=(self)"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https: blob:; connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://api.web3forms.com https://wa.me; frame-src 'self' https://www.youtube.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests"
     Cross-Origin-Opener-Policy = "same-origin-allow-popups"
-    Cross-Origin-Embedder-Policy = "unsafe-none"
-    Cross-Origin-Resource-Policy = "same-site"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://*.g.doubleclick.net; frame-src 'none'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests"
 
-# Cache headers for static assets
+# ===== Caché de assets =====
+# Un año e immutable: al cambiar un archivo de /assets/ hay que subir su ?v=AAAAMMDD
+# en cada página que lo use. Si no, los visitantes recurrentes siguen viendo la versión vieja.
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 [[headers]]
   for = "/assets/images/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
-  for = "/assets/css/*"
-  [headers.values]
-    Cache-Control = "public, max-age=2592000"
-
-[[headers]]
-  for = "/assets/js/*"
-  [headers.values]
-    Cache-Control = "public, max-age=2592000"
-
-[[headers]]
   for = "/assets/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# CORS for fonts
-[[headers]]
-  for = "/assets/fonts/*"
-  [headers.values]
-    Access-Control-Allow-Origin = "*"
-
-# Sitemap and robots
 [[headers]]
   for = "/sitemap.xml"
   [headers.values]
@@ -62,22 +57,18 @@
     Content-Type = "text/plain; charset=utf-8"
     Cache-Control = "public, max-age=3600"
 
-# SPA fallback redirect
+# ===== Redirecciones =====
+# El aviso de privacidad se movió a /privacidad/.
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-
-# Force HTTPS
-[[redirects]]
-  from = "http://www.kerpet.com/*"
-  to = "https://www.kerpet.com/:splat"
+  from = "/privacy.html"
+  to = "/privacidad/"
   status = 301
-  force = true
 
-# www redirect
-[[redirects]]
-  from = "https://kerpet.com/*"
-  to = "https://www.kerpet.com/:splat"
-  status = 301
-  force = true
+# ===== 404 real =====
+# Sin regla "/* /index.html 200": las URLs inexistentes devuelven 404 con public/404.html,
+# en lugar de la home con 200 (Google lo trata como "soft 404" / contenido duplicado).
+#
+# ===== Dominio =====
+# El dominio principal es kerpet.com (sin www), configurado en Netlify. No hay reglas de www aquí:
+# Netlify redirige www.kerpet.com a kerpet.com por su cuenta. Todas las URLs absolutas
+# (canonical, og:url, JSON-LD, sitemap, robots.txt) usan https://kerpet.com.
