@@ -13,6 +13,8 @@ Not to be confused with `kerpet-web` (the Laravel app) or `kerpet-app-v2`.
 - Assets under `/assets/css/`, `/assets/js/`, `/assets/images/` and `/assets/fonts/` are cached for one year (`immutable`). Every reference carries `?v=AAAAMMDD`. When a file changes, bump its `?v=` in **every** page that uses it, or returning visitors keep the old copy for a year. If the same file changes twice on the same day (or in two PRs that may deploy separately), add a suffix: `?v=AAAAMMDD-2`.
 - Security headers and the CSP live in `netlify.toml`. Adding an external script, font or endpoint means adding its domain to the CSP. The CSP already allows Web3Forms (contact form) and GA4.
 - `sitemap.xml` lists only real, indexable URLs (no anchors, no `noindex` pages) with a real `lastmod`.
+- JSON-LD in the home: `ProfessionalService` (the business), `WebSite` and `FAQPage`. The `FAQPage` must match the visible FAQ word for word: when a question changes, change both. Do not add an address, figures or reviews that are not real.
+- `llms.txt` summarizes the site for AI assistants. Keep it in sync with prices, contact data and the list of pages.
 
 ## CSS, JS, Fonts and Images
 - No jQuery and no template plugins. CSS is one file, `public/assets/css/site.css` (Bootstrap 5 and the Evencare template purged with PurgeCSS to the rules the pages use), plus the inline `<style>` in `index.html`. Edit `site.css` directly; a Bootstrap or template class that was not in use may be missing.
