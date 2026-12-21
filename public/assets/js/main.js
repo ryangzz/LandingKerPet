@@ -149,33 +149,67 @@
       result.style.background = bg;
       result.style.color = color;
     };
+    // Teléfono: al menos 8 dígitos. Se valida con el mensaje nativo del navegador,
+    // igual que los demás campos obligatorios (required, type="email").
+    var phone = form.querySelector('[name="phone"]');
+    var checkPhone = function () {
+      if (!phone) return;
+      var digits = phone.value.replace(/\D/g, '').length;
+      phone.setCustomValidity(phone.value.trim() && digits < 8 ? 'Escribe un teléfono válido, con al menos 8 dígitos.' : '');
+    };
+    if (phone) phone.addEventListener('input', checkPhone);
+
+    var submitBtn = form.querySelector('[type="submit"]');
+    var sending = false;
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var data = {};
-      new FormData(form).forEach(function (value, key) { data[key] = value; });
+      checkPhone();
+      if (!form.reportValidity() || sending) return;
 
+      // Los campos opcionales vacíos no se envían.
+      var data = {};
+      new FormData(form).forEach(function (value, key) {
+        if (typeof value === 'string') value = value.trim();
+        if (value !== '') data[key] = value;
+      });
+
+      sending = true;
+      if (submitBtn) submitBtn.disabled = true;
+      form.setAttribute('aria-busy', 'true');
       showResult('#eef1f8', '#556db4', 'fa-spinner fa-spin', 'Enviando mensaje...');
 
-      fetch('https://api.web3forms.com/submit', {
+      fetch(form.getAttribute('action'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(data)
       })
         .then(function (response) {
           return response.json().catch(function () { return {}; }).then(function (json) {
-            if (response.status === 200) {
-              showResult('#d4edda', '#155724', 'fa-circle-check', '¡Mensaje enviado con éxito! Te contactaremos pronto.');
-              form.reset();
-            } else {
-              showResult('#f8d7da', '#721c24', 'fa-circle-xmark', json.message || 'Error al enviar el mensaje. Intenta de nuevo.');
+            if (!response.ok || json.success === false) {
+              throw new Error(json.message || 'Error al enviar el mensaje. Intenta de nuevo.');
             }
           });
         })
-        .catch(function () {
-          showResult('#f8d7da', '#721c24', 'fa-circle-xmark', 'Error de conexión. Verifica tu internet e intenta de nuevo.');
+        .then(function () {
+          form.reset();
+          showResult('#d4edda', '#155724', 'fa-circle-check', '¡Mensaje enviado con éxito! Te contactaremos pronto.');
+          // Página de gracias: permite medir el envío como conversión.
+          // analytics.js lee esta marca en /gracias/ y registra generate_lead una sola vez.
+          var thanksUrl = form.getAttribute('data-thanks');
+          if (thanksUrl) {
+            try { window.sessionStorage.setItem('kp_lead', 'contacto'); } catch (err) { /* sin sessionStorage: no se mide */ }
+            window.location.assign(thanksUrl);
+          }
+        })
+        .catch(function (err) {
+          var offline = err instanceof TypeError; // fetch falla sin conexión con TypeError
+          showResult('#f8d7da', '#721c24', 'fa-circle-xmark', offline ? 'Error de conexión. Verifica tu internet e intenta de nuevo.' : err.message);
         })
         .then(function () {
-          setTimeout(function () { result.style.display = 'none'; }, 6000);
+          sending = false;
+          if (submitBtn) submitBtn.disabled = false;
+          form.removeAttribute('aria-busy');
         });
     });
   }

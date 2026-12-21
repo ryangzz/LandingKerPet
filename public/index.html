@@ -87,7 +87,7 @@
     <!-- Una sola hoja: Bootstrap y la plantilla depurados a lo que usa el sitio, más Font Awesome (subconjunto) -->
     <link rel="stylesheet" href="/assets/css/site.css?v=20261220">
     <script>document.documentElement.classList.add('kerpet-js')</script>
-    <script src="/assets/js/main.js?v=20261220-2" defer></script>
+    <script src="/assets/js/main.js?v=20261220-3" defer></script>
 
     <!-- Estilos modernos adicionales -->
     <style>
@@ -229,6 +229,10 @@
       .cs_footer_bottom_text { padding: 12px 0 !important; }
       .cs_footer_bottom .cs-copyright,
       .cs_footer_bottom .cs_footer_links li a { font-size: 13px !important; }
+
+      /* Nota de privacidad bajo el botón del formulario */
+      .kerpet-form-note { margin: 14px 0 0; font-size: 14px; color: var(--kerpet-text); }
+      .kerpet-form-note a { color: var(--kerpet-primary); text-decoration: underline; }
 
       /* Accessibility: sr-only */
       .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
@@ -1041,34 +1045,34 @@
           <h2 class="cs_section_title cs_semibold cs_fs_45 mb-0">¿Tienes alguna duda o quieres ser socio? <br>Escríbenos y te responderemos pronto</h2>
         </div>
         <div class="cs_height_45 cs_height_lg_30"></div>
-        <form action="https://api.web3forms.com/submit" method="POST" class="cs_contact_form row cs_gap_y_24" id="cs_form" aria-label="Formulario de contacto">
+        <form action="https://api.web3forms.com/submit" method="POST" class="cs_contact_form row cs_gap_y_24" id="cs_form" aria-label="Formulario de contacto" data-thanks="/gracias/">
           <input type="hidden" name="access_key" value="0d0fdc8f-a90a-4916-9768-4e4e52dbb81a">
           <input type="hidden" name="subject" value="Nuevo mensaje desde Kerpet.com">
           <input type="hidden" name="from_name" value="Kerpet Web">
           <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
           <div class="col-md-6 position-relative">
             <label for="contact-fname" class="sr-only">Nombre</label>
-            <input type="text" id="contact-fname" name="fname" class="cs_form_field cs_radius_5" required aria-required="true" placeholder="Nombre">
+            <input type="text" id="contact-fname" name="fname" autocomplete="given-name" class="cs_form_field cs_radius_5" required aria-required="true" placeholder="Nombre">
           </div>
           <div class="col-md-6 position-relative">
             <label for="contact-lname" class="sr-only">Apellido</label>
-            <input type="text" id="contact-lname" name="lname" class="cs_form_field cs_radius_5" required aria-required="true" placeholder="Apellido">
+            <input type="text" id="contact-lname" name="lname" autocomplete="family-name" class="cs_form_field cs_radius_5" required aria-required="true" placeholder="Apellido">
           </div>
           <div class="col-md-6 position-relative">
             <label for="contact-phone" class="sr-only">Teléfono</label>
-            <input type="tel" id="contact-phone" name="phone" class="cs_form_field cs_radius_5" required aria-required="true" placeholder="Teléfono">
+            <input type="tel" id="contact-phone" name="phone" autocomplete="tel" inputmode="tel" class="cs_form_field cs_radius_5" required aria-required="true" placeholder="Teléfono">
           </div>
           <div class="col-md-6 position-relative">
             <label for="contact-email" class="sr-only">Correo electrónico</label>
-            <input type="email" id="contact-email" name="email" class="cs_form_field cs_radius_5" required aria-required="true" placeholder="Correo electrónico">
+            <input type="email" id="contact-email" name="email" autocomplete="email" class="cs_form_field cs_radius_5" required aria-required="true" placeholder="Correo electrónico">
           </div>
           <div class="col-md-6 position-relative">
             <label for="contact-business" class="sr-only">Nombre de tu negocio</label>
-            <input type="text" id="contact-business" name="business" class="cs_form_field cs_radius_5" placeholder="Nombre de tu negocio (opcional)">
+            <input type="text" id="contact-business" name="business" autocomplete="organization" class="cs_form_field cs_radius_5" placeholder="Nombre de tu negocio (opcional)">
           </div>
           <div class="col-md-6 position-relative">
             <label for="contact-subject" class="sr-only">Asunto</label>
-            <input type="text" id="contact-subject" name="subject" class="cs_form_field cs_radius_5" required aria-required="true" placeholder="Asunto">
+            <input type="text" id="contact-subject" name="asunto" class="cs_form_field cs_radius_5" required aria-required="true" placeholder="Asunto">
           </div>
           <div class="col-md-12 position-relative">
             <label for="contact-message" class="sr-only">Mensaje</label>
@@ -1078,9 +1082,10 @@
             <button type="submit" class="cs_btn cs_style_1 cs_size_md cs_accent_bg_v1 cs_white_color cs_fs_18 cs_semibold">
               <i class="fa-solid fa-paper-plane" style="margin-right:8px;"></i> Enviar Mensaje
             </button>
+            <p class="kerpet-form-note">Al enviar este formulario, tus datos se tratan conforme a nuestro <a href="/privacidad/">Aviso de Privacidad</a>.</p>
           </div>
           <div class="col-md-12 text-md-center">
-            <div id="cs_result" style="display:none; margin-top:15px; padding:12px 20px; border-radius:10px; font-size:16px; font-weight:600;"></div>
+            <div id="cs_result" role="status" aria-live="polite" style="display:none; margin-top:15px; padding:12px 20px; border-radius:10px; font-size:16px; font-weight:600;"></div>
           </div>
         </form>
       </div>
