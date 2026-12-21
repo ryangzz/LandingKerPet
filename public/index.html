@@ -12,25 +12,15 @@
     <!-- SEO: Meta Description (158 chars) -->
     <meta name="description" content="Kerpet es la plataforma digital que conecta a dueños de mascotas con veterinarias de confianza en Monterrey. Agenda citas, encuentra especialistas y más." />
 
-    <!-- SEO: Meta Keywords -->
-    <meta name="keywords" content="veterinarias cerca de mí, agendar cita veterinaria, app para mascotas, buscar veterinaria en México, plataforma veterinaria, servicios veterinarios en línea, veterinarias en Monterrey, citas veterinarias en Nuevo León, eventos de adopción en Monterrey, Kerpet, Kerpet App, Kerpet México, geolocalización, agenda en tiempo real, plataforma web y móvil, notificaciones inteligentes, find my pet, mascota perdida, pet shop, hotel mascotas, adiestramiento canino, adopción de mascotas, donaciones animales, cotizaciones veterinarias, productos veterinarios, especialistas veterinarios, clínica veterinaria Monterrey, cuidado animal" />
-
     <!-- SEO: Metas de Control y Rastreo -->
     <meta name="author" content="Kerpet" />
     <meta name="copyright" content="Kerpet © 2026" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="bingbot" content="index, follow" />
-    <meta name="rating" content="general" />
-    <meta name="distribution" content="global" />
-    <meta name="revisit-after" content="7 days" />
     <meta name="language" content="es" />
-    <meta name="coverage" content="Worldwide" />
-    <meta name="target" content="all" />
 
     <!-- SEO: Metas de Dispositivos Móviles -->
-    <meta name="HandheldFriendly" content="True" />
-    <meta name="MobileOptimized" content="320" />
     <meta name="theme-color" content="#556db4" />
     <meta name="msapplication-TileColor" content="#556db4" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -48,11 +38,6 @@
 
     <!-- SEO: URL Canónica -->
     <link rel="canonical" href="https://kerpet.com/" />
-
-    <!-- SEO: Hreflang -->
-    <link rel="alternate" hreflang="es" href="https://kerpet.com/" />
-    <link rel="alternate" hreflang="es-MX" href="https://kerpet.com/" />
-    <link rel="alternate" hreflang="x-default" href="https://kerpet.com/" />
 
     <!-- SEO: Geolocalización -->
     <meta name="geo.region" content="MX-NLE" />
@@ -286,134 +271,84 @@
       @keyframes kerpetZoomIn { from { opacity: 0; transform: scale3d(.3, .3, .3); } 50% { opacity: 1; } to { opacity: 1; transform: none; } }
     </style>
 
-    <!-- SEO: JSON-LD Organization -->
+    <!-- JSON-LD: negocio (ProfessionalService es un tipo de LocalBusiness) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
+      "@type": "ProfessionalService",
+      "@id": "https://kerpet.com/#organizacion",
       "name": "Kerpet",
-      "alternateName": ["Kerpet App", "Kerpet México"],
-      "url": "https://kerpet.com",
+      "alternateName": [
+        "Kerpet App",
+        "Kerpet México"
+      ],
+      "description": "Kerpet es la plataforma digital que conecta a dueños de mascotas con veterinarias, clínicas y negocios especializados en Monterrey, Nuevo León. Permite buscar veterinarias cercanas, agendar citas, gestionar el perfil de las mascotas, participar en eventos comunitarios y reportar mascotas perdidas con Find My Pet.",
+      "url": "https://kerpet.com/",
       "logo": "https://kerpet.com/assets/images/logo_kerpet.png",
-      "image": "https://kerpet.com/assets/images/logo_kerpetLineal.png",
-      "description": "Kerpet es la plataforma digital que conecta a dueños de mascotas con veterinarias, clínicas y servicios especializados en Monterrey, México. Facilita la búsqueda de veterinarias cercanas, agenda de citas, gestión de mascotas, eventos comunitarios y la funcionalidad Find My Pet.",
-      "foundingDate": "2026",
+      "image": "https://kerpet.com/assets/images/kerpet-og-image.jpg",
+      "telephone": "+52-81-2368-6540",
+      "email": "contacto@kerpet.com",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Monterrey, Nuevo León",
         "addressLocality": "Monterrey",
         "addressRegion": "Nuevo León",
-        "postalCode": "64000",
         "addressCountry": "MX"
       },
-      "location": {
-        "@type": "Place",
-        "name": "Monterrey, Nuevo León, México",
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "25.6866",
-          "longitude": "-100.3161"
-        }
+      "areaServed": {
+        "@type": "City",
+        "name": "Monterrey"
       },
-      "contactPoint": [
-        {
-          "@type": "ContactPoint",
-          "telephone": "+52-81-2368-6540",
-          "contactType": "sales",
-          "email": "contacto@kerpet.com",
-          "availableLanguage": ["Spanish", "English"],
-          "areaServed": "MX"
-        }
-      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+52-81-2368-6540",
+        "email": "contacto@kerpet.com",
+        "contactType": "sales",
+        "availableLanguage": "Spanish",
+        "areaServed": "MX"
+      },
       "sameAs": [
         "https://www.facebook.com/kerpetOficial",
         "https://www.instagram.com/kerpet_oficial",
         "https://www.tiktok.com/@kerpetoficial"
       ],
-      "knowsAbout": [
-        "veterinarias cerca de mí",
-        "agendar cita veterinaria",
-        "app para mascotas",
-        "plataforma veterinaria",
-        "servicios veterinarios en línea"
-      ]
-    }
-    </script>
-
-    <!-- SEO: JSON-LD ProfessionalService -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Kerpet",
-      "image": "https://kerpet.com/assets/images/logo_kerpet.png",
-      "url": "https://kerpet.com",
-      "telephone": "+52-81-2368-6540",
-      "email": "contacto@kerpet.com",
-      "priceRange": "$$",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Monterrey, Nuevo León",
-        "addressLocality": "Monterrey",
-        "addressRegion": "Nuevo León",
-        "postalCode": "64000",
-        "addressCountry": "MX"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "25.6866",
-        "longitude": "-100.3161"
-      },
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Servicios de Kerpet",
+        "name": "Planes para establecimientos",
         "itemListElement": [
           {
             "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Búsqueda de Veterinarias Cercanas",
-              "description": "Encuentra clínicas veterinarias cerca de ti según ubicación y especialidad"
+            "name": "Plan Chihuahua",
+            "price": "250",
+            "priceCurrency": "MXN",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "250",
+              "priceCurrency": "MXN",
+              "unitCode": "MON"
             }
           },
           {
             "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Agenda de Citas Veterinarias",
-              "description": "Agenda citas en tiempo real con doctores según disponibilidad"
+            "name": "Plan Beagle",
+            "price": "600",
+            "priceCurrency": "MXN",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "600",
+              "priceCurrency": "MXN",
+              "unitCode": "MON"
             }
           },
           {
             "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Gestión de Mascotas",
-              "description": "Administra el perfil, historial médico y vacunas de tus mascotas"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Eventos Comunitarios",
-              "description": "Organiza y participa en eventos como adopciones, carreras y donaciones"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Find My Pet",
-              "description": "Reporta mascotas perdidas y recibe alertas geolocalizadas"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Cotizaciones Veterinarias",
-              "description": "Solicita cotizaciones de servicios y productos veterinarios"
+            "name": "Plan Husky",
+            "price": "850",
+            "priceCurrency": "MXN",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "850",
+              "priceCurrency": "MXN",
+              "unitCode": "MON"
             }
           }
         ]
@@ -421,50 +356,21 @@
     }
     </script>
 
-    <!-- SEO: JSON-LD WebSite -->
+    <!-- JSON-LD: sitio -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "Kerpet",
-      "url": "https://kerpet.com",
-      "description": "Plataforma digital que conecta a dueños de mascotas con veterinarias y servicios especializados en México",
+      "url": "https://kerpet.com/",
+      "inLanguage": "es-MX",
       "publisher": {
-        "@type": "Organization",
-        "name": "Kerpet"
-      },
-      "inLanguage": ["es"]
-    }
-    </script>
-
-    <!-- SEO: JSON-LD WebPage -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      "name": "Kerpet - Servicios Veterinarios en Línea",
-      "description": "Kerpet es la plataforma digital que conecta a dueños de mascotas con veterinarias de confianza en Monterrey, México.",
-      "url": "https://kerpet.com",
-      "isPartOf": {
-        "@type": "WebSite",
-        "name": "Kerpet",
-        "url": "https://kerpet.com"
-      },
-      "breadcrumb": {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Inicio",
-            "item": "https://kerpet.com"
-          }
-        ]
+        "@id": "https://kerpet.com/#organizacion"
       }
     }
     </script>
 
-    <!-- SEO: JSON-LD FAQPage -->
+    <!-- JSON-LD: preguntas frecuentes (idénticas al FAQ visible) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -472,58 +378,50 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "¿Qué es Kerpet?",
+          "name": "¿Qué es Kerpet y cómo funciona?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Kerpet es una plataforma digital que conecta a dueños de mascotas con veterinarias, clínicas y negocios de mascotas de confianza. Permite buscar veterinarias cercanas, agendar citas, gestionar el perfil de tus mascotas y participar en eventos comunitarios."
+            "text": "Kerpet es una plataforma digital que conecta a dueños de mascotas con veterinarias, clínicas y negocios de mascotas de confianza. Puedes buscar establecimientos cercanos, agendar citas, gestionar el perfil de tu mascota y participar en eventos comunitarios, todo desde un solo lugar."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Cómo puedo agendar una cita veterinaria en Kerpet?",
+          "name": "¿Cómo puedo agendar una cita veterinaria?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Desde la app de Kerpet puedes buscar veterinarias por ubicación y especialidad, ver la disponibilidad de doctores y agendar tu cita en tiempo real. Recibirás confirmación inmediata y recordatorios automáticos."
+            "text": "Desde la app de Kerpet puedes buscar veterinarias por especialidad y ubicación, seleccionar al doctor y horario disponible, y confirmar tu cita en tiempo real. Recibirás recordatorios automáticos para que no olvides tu consulta."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Qué servicios ofrece Kerpet?",
+          "name": "¿Cómo registro mi veterinaria o negocio?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Kerpet ofrece búsqueda de veterinarias cercanas, agenda de citas veterinarias, gestión de mascotas con historial médico, eventos comunitarios como adopciones y carreras, Find My Pet para mascotas perdidas, y cotizaciones de servicios y productos veterinarios."
+            "text": "Puedes registrar tu establecimiento contactándonos por WhatsApp al 812 368 6540 o mediante el formulario de contacto. Aceptamos veterinarias, pet shops, hoteles para mascotas, centros de adiestramiento y refugios. Planes desde $250 MXN mensuales."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Cómo registro mi veterinaria o negocio en Kerpet?",
+          "name": "¿Qué es la funcionalidad Find My Pet?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Puedes registrar tu veterinaria, pet shop, hotel para mascotas, centro de adiestramiento o refugio contactándonos por WhatsApp al 8123686540 o a través del formulario de contacto en nuestra página. Ofrecemos planes desde $250 MXN mensuales."
+            "text": "Find My Pet permite reportar mascotas perdidas y enviar alertas geolocalizadas a otros usuarios dentro de un radio cercano. Si alguien ve a tu mascota, puede notificarte al instante, aumentando las posibilidades de reencuentro."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Kerpet está disponible en Monterrey?",
+          "name": "¿En qué ciudades está disponible Kerpet?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí, Kerpet opera actualmente en Monterrey, Nuevo León, México. Nuestra plataforma conecta a dueños de mascotas con veterinarias y servicios de la zona metropolitana."
+            "text": "Actualmente Kerpet opera en Monterrey, Nuevo León y su zona metropolitana. Estamos en expansión y próximamente llegaremos a más ciudades de México. ¡Síguenos en redes sociales para novedades!"
           }
         },
         {
           "@type": "Question",
-          "name": "¿Qué es Find My Pet?",
+          "name": "¿Kerpet es gratuito para dueños de mascotas?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Find My Pet es una funcionalidad de Kerpet que permite reportar mascotas perdidas y enviar alertas geolocalizadas a otros usuarios cercanos. Si pierdes a tu mascota, la comunidad de Kerpet te ayuda a encontrarla."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cuáles son los planes y precios de Kerpet para establecimientos?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Kerpet ofrece tres planes: Chihuahua ($250 MXN/mes) con acceso básico, Beagle ($600 MXN/mes) con más usuarios, y Husky ($850 MXN/mes) con reportes y acceso anticipado a nuevas funciones. Todos incluyen visibilidad en la plataforma y gestión administrativa."
+            "text": "Sí, el uso de Kerpet es completamente gratuito para dueños de mascotas. Puedes registrar a tu mascota, buscar veterinarias, agendar citas, participar en eventos y usar Find My Pet sin costo. Los planes de suscripción son exclusivos para establecimientos."
           }
         }
       ]

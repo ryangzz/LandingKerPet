@@ -1,0 +1,32 @@
+# Kerpet
+
+> Plataforma digital que conecta a dueños de mascotas con veterinarias, clínicas y negocios de mascotas de confianza en Monterrey, Nuevo León, México. Para dueños de mascotas es gratuita; los establecimientos pagan un plan mensual.
+
+## Para dueños de mascotas (gratis)
+- Búsqueda de veterinarias cercanas por ubicación, especialidad y especie, con perfiles de horarios, servicios y promociones.
+- Agenda de citas veterinarias en tiempo real según la disponibilidad de cada doctor, con confirmaciones y recordatorios.
+- Gestión de mascotas: perfil con raza, vacunas, historial médico, peso y estado de salud.
+- Eventos comunitarios: adopciones, carreras, donaciones y reuniones de mascotas.
+- Find My Pet: reporte de mascotas perdidas con alertas geolocalizadas a usuarios cercanos.
+- Cotizaciones de servicios y productos veterinarios.
+
+## Para establecimientos
+Kerpet acepta clínicas veterinarias, pet shops (alimento y accesorios), hoteles y pensiones para mascotas, centros de adiestramiento, y refugios y hogares temporales. Planes mensuales:
+- Chihuahua: $250 MXN al mes. Plataforma administrativa, visibilidad en la app, 1 administrador, 1 empleado y 1 veterinario.
+- Beagle: $600 MXN al mes. 1 administrador, 3 empleados y 4 veterinarios.
+- Husky: $850 MXN al mes. 2 administradores, 4 empleados, 7 veterinarios, reportes y estadísticas, y acceso anticipado a módulos nuevos.
+
+## Cobertura
+Monterrey, Nuevo León, y su zona metropolitana.
+
+## Contacto
+- WhatsApp y teléfono: +52 81 2368 6540
+- Correo: contacto@kerpet.com
+- Horario: lunes a viernes de 8:00 a 20:00; sábado de 8:00 a 16:00; domingo cerrado.
+- Facebook: https://www.facebook.com/kerpetOficial
+- Instagram: https://www.instagram.com/kerpet_oficial
+- TikTok: https://www.tiktok.com/@kerpetoficial
+
+## Páginas
+- [Inicio](https://kerpet.com/): servicios, establecimientos, planes, preguntas frecuentes y formulario de contacto
+- [Aviso de Privacidad](https://kerpet.com/privacidad/)
